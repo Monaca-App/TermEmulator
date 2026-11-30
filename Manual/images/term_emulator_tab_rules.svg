@@ -44,7 +44,7 @@
   <!-- Row 0 -->
   <text x="92" y="92" class="lbl" text-anchor="end">チャネル名:</text>
   <rect x="98" y="76" width="225" height="23" class="inp" />
-  <text x="106" y="92" class="ui" font-size="11" fill="#0F172A">SCPI Virtual DMM</text>
+  <text x="106" y="92" class="ui" font-size="11" fill="#0F172A">SCPI DMM-6500</text>
 
   <text x="410" y="92" class="lbl" text-anchor="end">動作モード:</text>
   <rect x="416" y="76" width="250" height="23" class="inp" />
@@ -202,20 +202,25 @@
     </g>
   </g>
 
-  <!-- マクロ書式ドロップダウンメニューのポップアップイメージ -->
+  <!-- マクロ書式ドロップダウンメニューのポップアップイメージ (14項目1行ずつ・セパレータ付き) -->
   <g filter="url(#menuShadow)" transform="translate(354, 171)">
-    <rect x="0" y="0" width="388" height="162" rx="4" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.2" />
-    <rect x="1" y="1" width="386" height="22" fill="#F0FDFA" />
-    <text x="10" y="16" class="ui" font-size="9.8" font-weight="700" fill="#0F766E">クリックで選択中ルールの「応答ペイロード」末尾へ挿入:</text>
-    <text x="10" y="36" class="mono" font-size="9.8" fill="#0F172A">$SEQ:D4$             - 通し連番 (4桁ゼロ埋め)</text>
-    <text x="10" y="54" class="mono" font-size="9.8" fill="#0F172A">$TIME$ / $DATE$      - 現在時刻 / 現在日付</text>
-    <text x="10" y="72" class="mono" font-size="9.8" fill="#0F172A">$RAND:0,100$         - 整数乱数 (min,max)</text>
-    <rect x="2" y="78" width="384" height="19" fill="#DBEAFE" />
-    <text x="10" y="91" class="mono" font-size="9.8" font-weight="700" fill="#1E3A8A">$RANDF:5.000,5.020$  - 浮動小数点乱数 (小数桁自動追従)</text>
-    <text x="10" y="109" class="mono" font-size="9.8" fill="#0F172A">$CAP1$ / $ECHO$      - 正規表現グループ / 受信エコー</text>
-    <text x="10" y="127" class="mono" font-size="9.8" fill="#0F172A">$MEM:D100$           - 仮想デバイスメモリのワード値参照</text>
-    <line x1="8" y1="135" x2="380" y2="135" stroke="#E2E8F0" stroke-width="1" />
-    <text x="10" y="151" class="mono" font-size="9.6" fill="#0F766E">$CRC16_MODBUS$ / $CRC16_CCITT$ / $LRC$ / $SUM8_HEX$ / $XOR_HEX$ / $NMEA_CS$</text>
+    <rect x="0" y="0" width="496" height="260" rx="3" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.1" />
+    <text x="10" y="18" class="mono" font-size="9.4" fill="#0F172A">$SEQ:D4$   -  通し連番（例: $SEQ$ / $SEQ:D4$）</text>
+    <text x="10" y="35" class="mono" font-size="9.4" fill="#0F172A">$TIME$   -  現在時刻（既定 HH:mm:ss.fff / $TIME:HHmmss$）</text>
+    <text x="10" y="52" class="mono" font-size="9.4" fill="#0F172A">$DATE$   -  現在日付（既定 yyyy-MM-dd / $DATE:yyyyMMdd$）</text>
+    <text x="10" y="69" class="mono" font-size="9.4" fill="#0F172A">$RAND:0,100$   -  整数乱数（min,max）</text>
+    <rect x="2" y="74" width="492" height="17" fill="#DBEAFE" />
+    <text x="10" y="86" class="mono" font-size="9.4" font-weight="700" fill="#1E3A8A">$RANDF:5.000,5.020$   -  浮動小数点乱数（min,max・小数桁自動追従）</text>
+    <text x="10" y="103" class="mono" font-size="9.4" fill="#0F172A">$CAP1$   -  正規表現キャプチャグループ（$CAP1$～$CAP9$）</text>
+    <text x="10" y="120" class="mono" font-size="9.4" fill="#0F172A">$ECHO$   -  受信テキストのエコーバック</text>
+    <text x="10" y="137" class="mono" font-size="9.4" fill="#0F172A">$MEM:D100$   -  仮想デバイスメモリのワード値参照（例: $MEM:D100$）</text>
+    <line x1="8" y1="145" x2="488" y2="145" stroke="#CBD5E1" stroke-width="1" />
+    <text x="10" y="160" class="mono" font-size="9.4" fill="#0F766E">$CRC16_MODBUS$   -  CRC-16 (Modbus 0xA001) 自動付与</text>
+    <text x="10" y="177" class="mono" font-size="9.4" fill="#0F766E">$CRC16_CCITT$   -  CRC-16 (CCITT 0x1021) 自動付与</text>
+    <text x="10" y="194" class="mono" font-size="9.4" fill="#0F766E">$LRC$   -  LRC 2桁 ASCII HEX 自動付与</text>
+    <text x="10" y="211" class="mono" font-size="9.4" fill="#0F766E">$SUM8_HEX$   -  8bit サムチェック 2桁 HEX 自動付与</text>
+    <text x="10" y="228" class="mono" font-size="9.4" fill="#0F766E">$XOR_HEX$   -  XOR BCC 自動付与</text>
+    <text x="10" y="245" class="mono" font-size="9.4" fill="#0F766E">$NMEA_CS$   -  NMEA 0183 チェックサム (*HH) 自動付与</text>
   </g>
 
   <!-- 下部: テスト電文バー -->
@@ -229,10 +234,9 @@
   <rect x="386" y="473" width="76" height="25" class="btn" />
   <text x="424" y="489" class="ui" font-size="10.5" fill="#1E293B" text-anchor="middle">照合テスト</text>
 
-  <text x="472" y="490" class="mono" font-size="10.5" fill="#145AAF">[一致: CH Read] -&gt; CH2=5.0031\r\n</text>
+  <text x="472" y="490" class="ui" font-size="10.2" fill="#145AAF">ルール 'CH Read' に一致 -&gt; 応答プレビュー: CH2=5.00..</text>
 
   <!-- ダイアログ下部ボタンバー -->
-  <text x="32" y="546" class="mono" font-size="9.8" fill="#475569">実装配置: tool/TermEmulator/Forms/EmulatorChannelDialog.cs (_tabRules) + Simulation/GenericRuleResponder.cs</text>
   <rect x="676" y="526" width="92" height="28" rx="4" fill="#FFFFFF" stroke="#0078D7" stroke-width="1.5" />
   <text x="722" y="544" class="ui" font-size="11.5" font-weight="700" fill="#0F172A" text-anchor="middle">OK</text>
   <rect x="776" y="526" width="92" height="28" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.1" />

@@ -15,7 +15,7 @@
 
 ## 📖 概要
 
-**TermEmulator** は、高価な計測器・大型装置組み込み済みの PLC・組込基板・ネットワーク機器が手元にない環境でも、PC 1 台で **シリアル・TCP / UDP・名前付きパイプ・ドライバレス仮想 COM の全 10 モード待受＆透過インラインプロキシ** 、 **汎用ルール自動応答＆標準 5 プリセット** 、 **実機では再現困難な通信異常（遅延・無応答・分割・破損・切断）テスト** 、 **実機通信ログからの 1 クリック自動モック生成** 、および **マルチベンダ産業用 PLC 6 プロトコルの仮想スレーブ＆共有デバイスメモリ監視** を実現する独立型の **汎用通信デバッグ・仮想機器／PLC シミュレータ** です。
+**TermEmulator** は、高価な計測器・大型装置組み込み済みの PLC・組込基板・ネットワーク機器が手元にない環境でも、PC 1 台で **シリアル・TCP / UDP（IPv4 / IPv6 DualMode 同時待受対応）・名前付きパイプ・ドライバレス仮想 COM の全 10 モード待受＆透過インラインプロキシ** 、 **汎用ルール自動応答＆標準 5 プリセット** 、 **実機では再現困難な通信異常（遅延・無応答・分割・破損・切断）テスト** 、 **実機通信ログからの 1 クリック自動モック生成** 、および **マルチベンダ産業用・計測器 12 プロトコル（PLC / Telnet 6 種 ＋ LXI 6 種）の仮想スレーブ＆共有デバイスメモリ監視** を実現する独立型の **汎用通信デバッグ・仮想機器／PLC シミュレータ** です。
 
 Excel 通信制御アドイン **[TermAddIn](https://github.com/Monaca-App/TermAddIn)** や姉妹ツール **[c2c](https://github.com/Monaca-App/c2c)** とのシームレス連携はもちろん、Tera Term・PuTTY・Python・C# / C++ プログラム・LabVIEW・Node-RED・SCADA・各種 PLC エンジニアリングツールなど、 **あらゆる外部クライアントおよび実機ハードウェアの対向検証環境** として単体で活用できます。
 
@@ -36,7 +36,7 @@ flowchart LR
     subgraph EmuCore ["Monaca TermEmulator 統合エミュレーション基盤"]
         Trans["全 10 通信・インラインプロキシ ／ 仮想COM / 物理COM / TCP / UDP / Pipe"]
         Engine["自動応答ルール・5種プリセット ／ 7種チェックサム・周期シナリオ送信"]
-        Slaves["産業用 6 プロトコル仮想スレーブ ／ 共有仮想デバイスメモリ連動"]
+        Slaves["産業用・計測器 12 プロトコル仮想スレーブ ／ 共有仮想デバイスメモリ連動"]
         Chaos["異常系テスト ＆ 自動モック学習 ／ 遅延 / 無応答 / 分割 / CRC破損 / 切断"]
     end
 
@@ -66,8 +66,8 @@ flowchart LR
 * 応答電文には `$CAP1$`〜`$CAP9$`（正規表現グループ）、`$TIME$` / `$DATE$`（現在日時）、`$SEQ$`（連番）、`$RAND:min,max$` / `$RANDF:min,max$`（乱数）、`$MEM:D100$`（仮想メモリ参照）、`$ECHO$`（受信エコー）を動的展開でき、末尾へ **`Crc16Modbus`・`Crc16Ccitt`・`LrcAscii`・`Sum8AsciiHex`・`Sum8Binary`・`XorBcc`（BCC / HostLink FCS）・`NmeaXor`** の全 7 種チェックサムを自動付与できます（受信時の仮想メモリ書込式 `D100=$CAP1$` 等にも対応）。
 * 本体標準で **5 種の即戦力プリセット（SCPI 計測器、電子天秤、2 次元・バーコードリーダ、AT コマンドモデム、NMEA-0183 GPS 受信機）** をワンクリック追加できます。
 
-### 3. マルチベンダ産業用 6 プロトコル仮想スレーブ ＆ 共有デバイスメモリ
-* **Modbus（TCP / RTU / ASCII）** 、 **三菱電機 MELSEC 計算機リンク（形式 1〜5）** 、 **MELSEC MC プロトコル（3E Binary / ASCII）** 、 **Telnet 仮想サーバー** 、 **オムロン FINS / HostLink** 、 **キーエンス KV 上位リンク** の全 6 種の公式仮想スレーブに対応します。
+### 3. マルチベンダ産業用・計測器 12 プロトコル仮想スレーブ ＆ 共有デバイスメモリ
+* **Modbus（TCP / RTU / ASCII）** 、 **三菱電機 MELSEC 計算機リンク（形式 1 / 形式 4）** 、 **MELSEC MC プロトコル（3E Binary / ASCII）** 、 **Telnet 仮想サーバー** 、 **オムロン FINS / HostLink** 、 **キーエンス KV 上位リンク** の PLC / Telnet 系 6 種に加え、 **LXI 系 6 種（LXI Raw / LXI VXI-11 / LXI HiSLIP / LXI Event / LXI Multi / LXI Sync）** の全 12 種の公式仮想スレーブに対応します。
 * 複数チャネル・異なるメーカの PLC スレーブ間で同一の **共有仮想デバイスメモリ** を参照できるため、「Modbus 側で書き込んだレジスタ値を MELSEC 側やキーエンス KV 側から読み出す」といった設備連動シミュレーションも PC 1 台で完結します。
 
 ### 4. 実機では再現できない異常系・回線品質エミュレーション（Fault Injection）
@@ -91,11 +91,11 @@ flowchart LR
 
 | モード識別子 | モード名称（UI表示名） | 待受・接続先の指定例 | 主な用途・動作イメージ |
 | :--- | :--- | :--- | :--- |
-| `MonacaVirtualComHost` | **Monaca 仮想COMホスト (ドライバレス)** | `COM20` | カーネルドライバ不要で新規仮想 COM を公開できる唯一のモードです。同一 PC 内の `TermAddIn` / `Term` から直接シリアル接続します。 |
+| `MonacaVirtualComHost` | **Monaca 仮想COMホスト (ドライバレス)** | `COM20` | カーネルドライバ不要で新規仮想 COM を公開できる唯一のモードです。同一 PC 内の `TermAddIn` / `Term` から直接シリアル接続でき、 **通信条件再現（`透過` ／ `一致検証` ／ `UART再現`）** によりボーレート違いや 8N1⇔7E1 不一致時の挙動も検証できます。 |
 | `SerialPortDevice` | **シリアルポート仮想機器 (物理/仮想COM)** | `COM3`（`9600,8,N,1` 等） | 既存の物理 COM や `c2c` 仮想 COM を開き、外部 PC や実機 PLC・コントローラへ仮想機器として応答します。 |
-| `TcpServerDevice` | **TCP サーバー仮想機器** | `127.0.0.1:502`、`0.0.0.0:5000` | Modbus TCP、MELSEC 3E TCP、Telnet、SCPI ソケット等のクライアント接続を複数同時待受します。 |
-| `TcpClientDevice` | **TCP クライアント仮想機器** | `192.168.1.100:9000` | 上位サーバー側へ仮想機器から能動的に TCP 接続しに行き、応答および定周期データ送信を行います。 |
-| `UdpEndpointDevice` | **UDP エンドポイント仮想機器** | `9600`（`127.0.0.1:9600`） | OMRON FINS/UDP、KEYENCE KV UDP、NMEA 等のデータグラム送受信・応答を行います。 |
+| `TcpServerDevice` | **TCP サーバー仮想機器** | `127.0.0.1:502`、`0.0.0.0:5000`、`[::1]:502`、`*:502`（DualMode） | Modbus TCP、MELSEC 3E TCP、Telnet、SCPI ソケット等の IPv4 / IPv6 クライアント接続を複数同時待受します。 |
+| `TcpClientDevice` | **TCP クライアント仮想機器** | `192.168.1.100:9000`、`[::1]:9000`、`[fe80::1%12]:9000` | 上位サーバー側へ仮想機器から能動的に IPv4 / IPv6 で TCP 接続しに行き、応答および定周期データ送信を行います。 |
+| `UdpEndpointDevice` | **UDP エンドポイント仮想機器** | `9600`（`127.0.0.1:9600`、`[::1]:9600`、`*:9600`） | OMRON FINS/UDP、KEYENCE KV UDP、NMEA 等の IPv4 / IPv6 データグラム送受信・応答を行います。 |
 | `NamedPipeDevice` | **名前付きパイプ仮想機器** | `MonacaMockPipe1` | 同一 PC 内の自作アプリや VM シリアルポートと高速名前付きパイプ（`\\.\pipe\...`）で双方向通信します。 |
 
 ### 2. インライン透過プロキシ系（全 4 モード）
@@ -103,38 +103,44 @@ flowchart LR
 | モード識別子 | モード名称（UI表示名） | エンドポイント A ⇔ B の指定例 | 主な用途・動作イメージ |
 | :--- | :--- | :--- | :--- |
 | `SerialInlineProxy` | **シリアル透過プロキシ (COM A <-> COM B)** | `A: COM11` ⇔ `B: COM4` | 実在する 2 つの COM ポート間（上位側をドライバレス仮想 COM にする場合は `c2c` の仮想 COM ペア片側を指定）に割り込み、通常は透過・一致ルールのみ模擬応答や異常注入を行います。 |
-| `TcpInlineProxy` | **TCP 透過プロキシ (待受 <-> 実機転送先)** | `A: 1502` ⇔ `B: 192.168.1.10:502` | 実機 PLC・計測器の前段に透過プロキシとして入り、全往復パケット採取や特定コマンドの差し替え試験を行います。 |
-| `UdpInlineProxy` | **UDP 透過プロキシ (ローカル <-> 実機転送先)** | `A: 19600` ⇔ `B: 192.168.250.1:9600` | UDP 実機とのデータグラム通信を透過中継しつつ、条件一致時のみ代理応答・遅延・破損を注入します。 |
-| `SerialTcpBridgeProxy` | **シリアル <-> TCP 変換プロキシ** | `A: COM11` ⇔ `B: 192.168.1.50:4001` | 実在 COM（または `c2c` 仮想 COM ペア片側）からのシリアル通信をネットワーク機器へ変換中継しつつ、任意コマンドの代理応答を行います。 |
+| `TcpInlineProxy` | **TCP 透過プロキシ (待受 <-> 実機転送先)** | `A: 1502` / `*:1502` ⇔ `B: 192.168.1.10:502` / `[::1]:502` | 実機 PLC・計測器（IPv4 / IPv6）の前段に透過プロキシとして入り、全往復パケット採取や特定コマンドの差し替え試験を行います。 |
+| `UdpInlineProxy` | **UDP 透過プロキシ (ローカル <-> 実機転送先)** | `A: 19600` / `*:19600` ⇔ `B: 192.168.250.1:9600` / `[::1]:9600` | UDP 実機（IPv4 / IPv6）とのデータグラム通信を透過中継しつつ、条件一致時のみ代理応答・遅延・破損を注入します。 |
+| `SerialTcpBridgeProxy` | **シリアル <-> TCP 変換プロキシ** | `A: COM11` ⇔ `B: 192.168.1.50:4001` / `[::1]:4001` | 実在 COM（または `c2c` 仮想 COM ペア片側）からのシリアル通信を IPv4 / IPv6 ネットワーク機器へ変換中継しつつ、任意コマンドの代理応答を行います。 |
 
 ---
 
-## 🏭 産業用プロトコル仮想スレーブ（全 6 種）と 2 段階ライセンス相互共用
+## 🏭 産業用・計測器プロトコル仮想スレーブ（全 12 種）と 2 段階ライセンス相互共用
 
-各プロトコルに対応する **[TermAddIn エクステンション](https://github.com/Monaca-App/TermAddIn)** のライセンスファイルが有効な環境（または 10 分間の期間限定版動作中）では、チャネル設定画面に専用設定タブが自動追加され、フレーム切り出し・誤り検出符号の検証・共有メモリ読み書きを完全自動処理します。
+各プロトコルに対応する **[TermAddIn エクステンション](https://github.com/Monaca-App/TermAddIn)** のライセンスファイルが有効な環境（または 10 分間の期間限定版動作中）では、チャネル設定画面に専用設定タブが自動追加され、フレーム切り出し・誤り検出符号の検証・共有メモリ読み書き・LXI 仮想計測器応答を完全自動処理します。
 
 | プロトコル区分 | 専用タブ名 | 主な対応コマンド・フレーム仕様 | 共用可能な拡張ライセンス |
 | :--- | :---: | :--- | :--- |
 | **[Modbus](https://github.com/Monaca-App/TermAddIn_Modbus)** | `[Modbus]` | TCP（MBAP）/ RTU（CRC-16）/ ASCII（LRC）、FC01〜06・FC15・FC16、局番・ブロードキャスト・強制例外コード応答 | `TermAddIn_Modbus.License` |
-| **[MELSEC 計算機リンク](https://github.com/Monaca-App/TermAddIn_Melco)** | `[MELSEC]` | 形式 1〜4（ASCII）および形式 5（バイナリ DLE）、`BR` / `WR` / `BW` / `WW` / `BT` 折返し、サムチェック・強制 NAK 応答 | `TermAddIn_Melco.License` |
+| **[MELSEC 計算機リンク](https://github.com/Monaca-App/TermAddIn_Melco)** | `[MELSEC]` | 形式 1 / 形式 4（ASCII）、`BR` / `WR` / `BW` / `WW` / `BT` 折返し、サムチェック・強制 NAK 応答 | `TermAddIn_Melco.License` |
 | **[MELSEC MC 3E](https://github.com/Monaca-App/TermAddIn_MelcoMC)** | `[MC 3E]` | QnA 互換 3E フレーム（Binary / ASCII、TCP / UDP）、一括読出 `0401`・書込 `1401`・折返し `0619`、経路照合・強制終了コード | `TermAddIn_MelcoMC.License` |
 | **[Telnet サーバー](https://github.com/Monaca-App/TermAddIn_Telnet)** | `[Telnet]` | NVT（IAC 自動応答）/ Raw Shell、初期バナー、`login:` / `Password:` 対話認証、組み込みコマンド（`help`/`ver`/`date`/`status`/`exit`）＋ルール連携 | `TermAddIn_Telnet.License` |
 | **[OMRON FINS / HostLink](https://github.com/Monaca-App/TermAddIn_Omron)** | `[OMRON]` | FINS/UDP・FINS/TCP（自動ノード通知ハンドシェイク）・HostLink（FA / C モード FCS）、DM / CIO / WR / HR / AR / EM 読書き | `TermAddIn_Omron.License` |
 | **[KEYENCE KV 上位リンク](https://github.com/Monaca-App/TermAddIn_Keyence)** | `[KEYENCE]` | TCP / UDP（8501）＆シリアル、`CR`/`CQ`、`?K`（KV-8000=`57` 等）/`?M`、`RD`/`RDS`/`WR`/`WRS`/`ST`/`RS`（`.U/.S/.H/.D/.L` 対応）、`E0`〜`E6` 応答 | `TermAddIn_Keyence.License` |
+| **[LXI Raw Socket](https://github.com/Monaca-App/TermAddIn_LxiRaw)** | `[LXI Raw]` | SCPI Raw Socket（TCP 5025・IPv4/IPv6 デュアルスタック対応）仮想計測器（共通 LXI スレーブ設定） | `TermAddIn_LxiRaw.License` |
+| **[LXI VXI-11](https://github.com/Monaca-App/TermAddIn_LxiVxi11)** | `[LXI VXI-11]` | VXI-11 仮想計測器（IPv4/IPv6 デュアルスタック対応・共通 LXI スレーブ設定） | `TermAddIn_LxiVxi11.License` |
+| **[LXI HiSLIP](https://github.com/Monaca-App/TermAddIn_LxiHiSlip)** | `[LXI HiSLIP]` | HiSLIP（TCP 4880・IPv4/IPv6 デュアルスタック対応）仮想計測器（共通 LXI スレーブ設定） | `TermAddIn_LxiHiSlip.License` |
+| **[LXI Event](https://github.com/Monaca-App/TermAddIn_LxiEvent)** | `[LXI Event]` | LXI Event Messaging 仮想模擬（IPv4/IPv6 デュアルスタック対応・共通 LXI スレーブ設定） | `TermAddIn_LxiEvent.License` |
+| **[LXI Sync](https://github.com/Monaca-App/TermAddIn_LxiSync)** | `[LXI Sync]` | LXI Sync 仮想計測器（IPv4/IPv6 デュアルスタック対応・共通 LXI スレーブ設定） | `TermAddIn_LxiSync.License` |
+| **[LXI Multi](https://github.com/Monaca-App/TermAddIn_LxiMulti)** | `[LXI Multi]` | LXI Multi 仮想計測器（IPv4/IPv6 デュアルスタック対応・共通 LXI スレーブ設定） | `TermAddIn_LxiMulti.License` |
 
 ---
 
 ## 🖥️ 6 画面分割 GUI の構成と操作方法
 
 > [!TIP]
-> **📘 全 15 枚の GUI 画面・専用タブ図解付き詳細マニュアル**  
-> 6 つの各ウィンドウ、チャネル設定の基本 4 タブ、および 6 種の産業用プロトコル専用設定タブの画面イメージ付き操作手順については、 **[TermEmulator 操作説明書](./Manual/TermEmulator操作説明書.Md)** をご覧ください。
+> **📘 GUI 画面・専用タブ図解付き詳細マニュアル**  
+> 6 つの各ウィンドウ、チャネル設定の基本 4 タブ、および 12 種の産業用・計測器プロトコル専用設定タブの画面イメージ付き操作手順については、 **[TermEmulator 操作説明書](./Manual/TermEmulator操作説明書.Md)** をご覧ください。
 
 | 画面番号 | ウィンドウ名称 | 主な役割と操作ポイント |
 | :---: | :--- | :--- |
 | **画面 ①** | **メイン画面（ダッシュボード）** | **`全開始`** （各チャネルの起動時自動開始チェック設定を維持したまま登録済み全チャネルを一括待受開始）／ **`全停止`** 、非破壊でのチャネル **`+ 追加`** ・ **`設定編集`** ・ **`削除`** 、5 種 **`プリセット`** 追加、プロファイル入出力、および画面 ②〜⑥ の呼び出しを行います。 |
-| **画面 ②** | **リアルタイム通信モニター** | チャネル別・全 7 区分フィルタ（すべて / `RX` / `TX` / `FWD` / `DROP` / `CORRUPT` / `EMIT`）・キーワード別の絞り込み、一時停止、選択フレームの **HEX ＋ 可視 ASCII 並列詳細ダンプ** 、CSV / テキスト保存を行います。 |
-| **画面 ③** | **手動対話コンソール** | 稼働中チャネルへの任意 ASCII / HEX フレーム即時送信（`F9` キー / `Enter`、プロキシ A/B 宛先選択対応）および **クイック送信 8 スロット（`F1`〜`F8`）** のワンクリック送出を行います。 |
+| **画面 ②** | **リアルタイム通信モニター** | チャネル別・全 7 区分フィルタ（すべて / `RX` / `TX` / `FWD` / `DROP` / `CORRUPT` / `EMIT`）・キーワード別の絞り込み、一時停止、選択フレームの **HEX ＋ 可視 ASCII 並列詳細ダンプ** 、CSV 保存を行います。 |
+| **画面 ③** | **手動対話コンソール** | 稼働中チャネルへの任意 ASCII / HEX フレーム即時送信（`F9` キー / `Enter`、プロキシ A/B 宛先選択・リアルタイム送信プレビューバー対応）および **クイック送信 8 スロット（`F1`〜`F8`）** のワンクリック送出を行います。 |
 | **画面 ④** | **チャネル設定ダイアログ** | 上部ヘッダの **`プロトコル`** コンボ連動による産業用プロトコル有効化・タブ表示切替と、基本 4 タブ（ **`接続・フレーミング`** ／ **`自動応答ルール`** ［`マクロ書式 ▼` 挿入補助付き］／ **`異常注入`** ／ **`定周期`** ）を編集します（キャンセル時は元設定を完全保持）。 |
 | **画面 ⑤** | **共有仮想デバイスメモリ・インスペクタ** | 上部 **`プロトコル`** 選択に連動してデバイス領域を動的切替しつつ、全 8 列グリッド監視・単一セル直接編集・ビット領域ダブルクリック反転・全ゼロ初期化・CSV 入出力に対応。ツールバー **`+ 別ウィンドウ`** ボタンやメニューから **複数画面の同時表示** が可能です。 |
 | **画面 ⑥** | **ログ学習・自動モック生成** | 外部ログファイル（CSV / テキスト）または稼働中履歴から抽出した要求・応答ペアを一覧プレビューし、ポート番号（または仮想 COM 名）を指定して 1 クリックで新規仮想モックチャネルとして登録します。 |
@@ -154,7 +160,7 @@ flowchart LR
 | `TermEmulator.exe automock --input <LogPath> [--output \| --out <Out.temu.xml>] [--max-ms <Ms>]` | 通信ログファイルを解析して自動モックプロファイル（`.temu.xml`）を生成します。 |
 | `TermEmulator.exe import <File.temu.xml>` / `export [<E0\|0>] <File.temu.xml>` | チャネル設定プロファイル（`.temu.xml`）のインポート追加、全チャネル一括または単一チャネル指定でのエクスポートを行います。 |
 | `TermEmulator.exe run [--profile <File.temu.xml>] [--duration-ms <Ms>]` | GUI を表示せずコンソール上で有効チャネルを起動して待受稼働します（ミリ秒指定で自動終了可）。 |
-| `TermEmulator.exe test` （または `--test`） | ライセンス・チェックサム・ルール・異常注入・全 6 プラグイン・ライブ通信の全スイート自己診断を実行します。 |
+| `TermEmulator.exe test` （または `--test`） | ライセンス・チェックサム・ルール・異常注入・産業用・計測器プロトコルプラグイン・ライブ通信の全スイート自己診断を実行します。 |
 
 ### CLI 実行例（PowerShell / コマンドプロンプト）
 
@@ -180,7 +186,7 @@ TermEmulator.exe run --duration-ms 60000
 | **OS** | Windows 10 / Windows 11 (64bit / 32bit) |
 | **ランタイム** | .NET Framework 4.8（Windows 10 / 11 標準搭載） |
 | **必要権限** | **標準ユーザー権限で動作** （管理者権限不要、カーネルドライバ導入・OS 再起動不要） |
-| **対向接続可能ソフト** | ・ **[TermAddIn](https://github.com/Monaca-App/TermAddIn)** （Excel 32bit / 64bit 全 7 ドメイン対応）・ **Term** ・ **[c2c](https://github.com/Monaca-App/c2c)**<br>・Tera Term, PuTTY, Python (`pyserial` / `pymodbus` / `pymcprotocol`), C# / C++, LabVIEW, Node-RED, 各種 SCADA / PLC ツール |
+| **対向接続可能ソフト** | ・ **[TermAddIn](https://github.com/Monaca-App/TermAddIn)** （Excel 32bit / 64bit 全 13 ドメイン対応）・ **Term** ・ **[c2c](https://github.com/Monaca-App/c2c)**<br>・Tera Term, PuTTY, Python (`pyserial` / `pymodbus` / `pymcprotocol`), C# / C++, LabVIEW, Node-RED, 各種 SCADA / PLC ツール |
 | **ディスプレイ** | 推奨解像度: **Full HD (1920 × 1080) 以上** （Per-Monitor 高 DPI スケーリング完全対応） |
 
 ---
@@ -202,7 +208,7 @@ TermEmulator.exe run --duration-ms 60000
 1. ダウンロードした **`TermEmulator_Setup.zip`** を展開し、 **`TermEmulator/`** フォルダ内の **`setup.exe`** （または **`TermEmulator.Setup.msi`** ）を実行します。
    * ※ インストール時は管理者権限（UAC 承認）が必要です（専用カーネルドライバの導入や OS 再起動は一切行われません）。
    * ※ 既定のインストール先は `C:\Program Files (x86)\Monaca_App_Store\Monaca TermEmulator\`（共通ライブラリは `Monaca Common\`）です。デスクトップの `Monaca\Manual` へ操作説明書のショートカットも配置されます。
-2. 10 分間の時間制限を解除して継続利用する場合は、`TermEmulator.License`（および必要に応じて `TermAddIn_*.License`）を共通設定フォルダ（既定 `%USERPROFILE%\Desktop\Monaca`）または実行ファイルと同じフォルダへ配置します。
+2. 10 分間の時間制限を解除して継続利用する場合は、`TermEmulator.License`（および必要に応じて `TermAddIn_*.License`）をライセンスフォルダ（推奨：`%USERPROFILE%\Desktop\Monaca\License\`、従来の `%USERPROFILE%\Desktop\Monaca\` 直下でも互換認識）へ配置します。
 3. スタートメニューまたはインストールフォルダ内の **`TermEmulator.exe`** を起動します（起動・通常運用は標準ユーザー権限で動作します）。
 
 ### ⚠️ インストール・初回起動時にセキュリティ確認が表示される場合
@@ -220,14 +226,14 @@ TermEmulator.exe run --duration-ms 60000
 
 ### ステップ 1: プリセットまたは仮想 PLC チャネルを追加して開始する
 1. **`TermEmulator.exe`** を起動します。
-2. 計測器を試す場合は上部ツールバーの **「プリセット」** から **`SCPI 計測器`** を選択し、PLC 通信を試す場合は **「+ 追加」** から **`接続・フレーミング`** タブでモード `TCP サーバー仮想機器`（例: `127.0.0.1` / `502`）または `Monaca 仮想COMホスト (ドライバレス)`（例: `COM20`）を設定し、上部ヘッダの **`プロトコル`** から対象プロトコル（`Modbus` / `MELSEC` / `MC 3E` / `OMRON` / `KEYENCE` 等）を選択して表示された専用タブで詳細設定を行い保存します。
+2. 計測器を試す場合は上部ツールバーの **「プリセット」** から **`SCPI 計測器`** を選択し、PLC 通信を試す場合は **「+ 追加」** から **`接続・フレーミング`** タブでモード `TCP サーバー仮想機器`（例: `127.0.0.1` / `502`、IPv6 の場合は `::1` または `*`［IPv4/IPv6 DualMode］）または `Monaca 仮想COMホスト (ドライバレス)`（例: `COM20`）を設定し、上部ヘッダの **`プロトコル`** から対象プロトコル（`Modbus` / `MELSEC` / `MC 3E` / `OMRON` / `KEYENCE` 等）を選択して表示された専用タブで詳細設定を行い保存します。
 3. **「全開始」** ボタンを押して待受状態にします。
 
 ### ステップ 2: 共有仮想メモリ画面を開く（PLC スレーブ利用時）
 1. 上部ツールバーの **「仮想メモリ」** ボタンを押し、上部 **`プロトコル`** で対象プロトコルを選んで `4x` や `D` / `DM` 領域を開き、テスト用の初期値（例: アドレス `0` に `1234`）を入力します（`+ 別ウィンドウ` で別デバイス領域も同時監視できます）。
 
 ### ステップ 3: TermAddIn または外部プログラムから接続・送受信する
-1. **[TermAddIn](https://github.com/Monaca-App/TermAddIn)** や任意の通信ソフトから `COM20` または `127.0.0.1:502` へ接続し、`*IDN?` 送信やレジスタ読出・書込コマンドを実行します。
+1. **[TermAddIn](https://github.com/Monaca-App/TermAddIn)** や任意の通信ソフトから `COM20` または `127.0.0.1:502`（IPv6 の場合は `[::1]:502`）へ接続し、`*IDN?` 送信やレジスタ読出・書込コマンドを実行します。
 2. 即座に仮想応答が返り、書込コマンドを実行すると仮想メモリ画面上の該当セルがリアルタイムにハイライト更新されます。
 
 ### ステップ 4: 通信モニターと異常系テストで堅牢性を確認する
@@ -250,7 +256,7 @@ TermEmulator.exe run --duration-ms 60000
 
 > [!NOTE]
 > **試用動作（10 分間期間限定版）および 2 段階ライセンス体系について**  
-> 日付指定による無料評価期間は廃止しております。ライセンスファイル（`TermEmulator.License`）がない場合、または無効な場合は **10 分間の期間限定版** として動作し、本体機能および全 6 種の産業用プロトコル仮想スレーブを試用できます（10 分経過後に通知を表示して全チャネルの通信を停止・操作をロックします）。
+> 日付指定による無料評価期間は廃止しております。ライセンスファイル（`TermEmulator.License`）がない場合、または無効な場合は **10 分間の期間限定版** として動作し、本体機能および全 12 種の産業用・計測器プロトコル仮想スレーブを試用できます（10 分経過後に通知を表示して全チャネルの通信を停止・操作をロックします）。
 
 用途や利用期間に合わせて、一括購入（買い切り）またはサブスクリプション（月額・週額）からお選びいただけます。  
 メールアドレスの誤入力によるライセンス不着を防ぐため、 **事前のメールアドレス確認** を行った上で、 **Stripe** による安全なオンライン決済へご案内いたします（表記価格はすべて税別です）。
@@ -270,18 +276,24 @@ TermEmulator.exe run --duration-ms 60000
 | 対象プロトコル（エクステンション） | 対応ライセンスファイル | 価格プラン（一括 / 月額 / 週額・税別） | お申込み |
 | :--- | :--- | :---: | :---: |
 | **[Modbus（TCP / RTU / ASCII）](https://github.com/Monaca-App/TermAddIn_Modbus)** | `TermAddIn_Modbus.License` | **¥49,000** / ¥4,400 / ¥1,500 | [👉 購入手続きへ](https://stripe-license-generator.y-nakai-5a3.workers.dev/?target=modbus) |
-| **[MELSEC 計算機リンク（形式 1〜5）](https://github.com/Monaca-App/TermAddIn_Melco)** | `TermAddIn_Melco.License` | **¥32,000** / ¥3,000 / ¥1,000 | [👉 購入手続きへ](https://stripe-license-generator.y-nakai-5a3.workers.dev/?target=melco) |
+| **[MELSEC 計算機リンク（形式 1 / 形式 4）](https://github.com/Monaca-App/TermAddIn_Melco)** | `TermAddIn_Melco.License` | **¥32,000** / ¥3,000 / ¥1,000 | [👉 購入手続きへ](https://stripe-license-generator.y-nakai-5a3.workers.dev/?target=melco) |
 | **[MELSEC MC プロトコル（3E フレーム）](https://github.com/Monaca-App/TermAddIn_MelcoMC)** | `TermAddIn_MelcoMC.License` | **¥32,000** / ¥3,000 / ¥1,000 | [👉 購入手続きへ](https://stripe-license-generator.y-nakai-5a3.workers.dev/?target=melcomc) |
 | **[Telnet 仮想サーバー](https://github.com/Monaca-App/TermAddIn_Telnet)** | `TermAddIn_Telnet.License` | **¥32,000** / ¥3,000 / ¥1,000 | [👉 購入手続きへ](https://stripe-license-generator.y-nakai-5a3.workers.dev/?target=telnet) |
 | **[OMRON FINS / HostLink](https://github.com/Monaca-App/TermAddIn_Omron)** | `TermAddIn_Omron.License` | **¥49,000** / ¥4,400 / ¥1,500 | [👉 購入手続きへ](https://stripe-license-generator.y-nakai-5a3.workers.dev/?target=omron) |
 | **[KEYENCE KV 上位リンク](https://github.com/Monaca-App/TermAddIn_Keyence)** | `TermAddIn_Keyence.License` | **¥49,000** / ¥4,400 / ¥1,500 | [👉 購入手続きへ](https://stripe-license-generator.y-nakai-5a3.workers.dev/?target=keyence) |
+| **[LXI Raw Socket](https://github.com/Monaca-App/TermAddIn_LxiRaw)** | `TermAddIn_LxiRaw.License` | **¥32,000** / ¥3,000 / ¥1,000 | [👉 製品ページへ](https://github.com/Monaca-App/TermAddIn_LxiRaw) |
+| **[LXI VXI-11](https://github.com/Monaca-App/TermAddIn_LxiVxi11)** | `TermAddIn_LxiVxi11.License` | **¥49,000** / ¥4,400 / ¥1,500 | [👉 製品ページへ](https://github.com/Monaca-App/TermAddIn_LxiVxi11) |
+| **[LXI HiSLIP](https://github.com/Monaca-App/TermAddIn_LxiHiSlip)** | `TermAddIn_LxiHiSlip.License` | **¥49,000** / ¥4,400 / ¥1,500 | [👉 製品ページへ](https://github.com/Monaca-App/TermAddIn_LxiHiSlip) |
+| **[LXI Event](https://github.com/Monaca-App/TermAddIn_LxiEvent)** | `TermAddIn_LxiEvent.License` | **¥32,000** / ¥3,000 / ¥1,000 | [👉 製品ページへ](https://github.com/Monaca-App/TermAddIn_LxiEvent) |
+| **[LXI Sync](https://github.com/Monaca-App/TermAddIn_LxiSync)** | `TermAddIn_LxiSync.License` | **¥49,000** / ¥4,400 / ¥1,500 | [👉 製品ページへ](https://github.com/Monaca-App/TermAddIn_LxiSync) |
+| **[LXI Multi](https://github.com/Monaca-App/TermAddIn_LxiMulti)** | `TermAddIn_LxiMulti.License` | **¥49,000** / ¥4,400 / ¥1,500 | [👉 製品ページへ](https://github.com/Monaca-App/TermAddIn_LxiMulti) |
 
 ### 📋 ご購入・ライセンス発行の流れ
 1. **メールアドレス確認**: お申込みリンクから、ライセンスファイルを受信するメールアドレスを入力して送信します。
 2. **決済案内メールの受信**: 入力したアドレス宛てに、送信用メールアドレス **「sales@monaca-app-store.com」** より決済リンクのご案内メールが即時届きます。
 3. **Stripe 決済**: 届いたメール内のご希望プランのボタンをクリックし、カード情報とともに、ご利用 PC の **「PC名」** および **「ユーザー名」** を入力して決済を完了します。
 4. **ライセンス自動配信**: 決済完了後、暗号署名入りのライセンスファイル（`TermEmulator.License` 等）が即時メール添付配信されます。
-5. **ライセンス配置**: 届いたライセンスファイルを設定ファイルと同じフォルダ（`%USERPROFILE%\Desktop\Monaca\`）へ配置して `TermEmulator.exe` を起動することで、10 分間の時間制限が解除されます。
+5. **ライセンス配置**: 届いたライセンスファイルを標準配置先（`%USERPROFILE%\Desktop\Monaca\License\` または `%USERPROFILE%\Desktop\Monaca\`）へ配置して `TermEmulator.exe` を起動することで、10 分間の時間制限が解除されます。
 
 * ※ **【迷惑メールに関するご注意】**: 送信用メールアドレス（`sales@monaca-app-store.com`）からのご案内メールが届かない場合は、迷惑メールフォルダやゴミ箱をご確認いただくか、事前に受信許可（ホワイトリスト登録等）していただくようお願いいたします。
 * ※ サブスクリプションプランは自動更新しません。更新時は再度申し込んでください。
@@ -290,7 +302,7 @@ TermEmulator.exe run --duration-ms 60000
 
 > [!IMPORTANT]
 > **1 ユーザー（OS ユーザー名判定・PC 間移動可）ライセンスです**  
-> ライセンスファイル構造は他製品と共通のため、決済画面では **「PC名（PC_Name）」** および **「ログインユーザー名（User_Name）」** の双方を入力して暗号署名付きライセンスを発行しますが、 **`TermEmulator` 実行時（本体および共用する産業用プロトコル仮想スレーブ 6 種）は「ログインユーザー名（User_Name）」のみで判定し、`PC_Name` の一致判定は行いません** （同一 OS ユーザー名であれば PC 間移動が可能です）。  
+> ライセンスファイル構造は他製品と共通のため、決済画面では **「PC名（PC_Name）」** および **「ログインユーザー名（User_Name）」** の双方を入力して暗号署名付きライセンスを発行しますが、 **`TermEmulator` 実行時（本体および共用する産業用・計測器プロトコル仮想スレーブ 12 種）は「ログインユーザー名（User_Name）」のみで判定し、`PC_Name` の一致判定は行いません** （同一 OS ユーザー名であれば PC 間移動が可能です）。  
 > 決済画面で入力した **`User_Name` を間違えると、発行されたライセンスファイルが実際の実行環境と一致せず認証（アクティベーション）できません** 。また、共用する `TermAddIn_<Ext>.License` を `Term` / `TermAddIn` 側でもご利用になる場合は `PC_Name` も照合対象となるため、必ず実際にご利用になる PC の正確な情報を確認の上、お支払い手続きを行ってください。
 
 #### 🔍 PC_Name および User_Name の確認方法
@@ -326,15 +338,15 @@ TermEmulator.exe run --duration-ms 60000
 > メールシステムやセキュリティ対策ソフトの判定により、ライセンス配信メールが「迷惑メール」として分類されたりブロックされたりするケースがございます。  
 > 決済完了後すぐにメールが届かない場合は、 **必ず「迷惑メールフォルダ」や「ごみ箱」をご確認ください** 。また、確実な受信のために、あらかじめ **`sales@monaca-app-store.com`** を受信許可アドレス（セーフリスト・ホワイトリスト）に追加いただくようお願いいたします。
 
-届いたライセンスファイルを、本製品の **設定ファイルパス（`Setting.xml` と同じフォルダ）** に配置してください。
+届いたライセンスファイルを、本製品の **ライセンスフォルダ（推奨：`%USERPROFILE%\Desktop\Monaca\License\`）** に配置してください。
 
 1. **ライセンスファイルの配置先**:
-   * **配置パス**: `%USERPROFILE%\Desktop\Monaca\TermEmulator.License`  
+   * **推奨配置パス**: `%USERPROFILE%\Desktop\Monaca\License\TermEmulator.License`（従来の `%USERPROFILE%\Desktop\Monaca\TermEmulator.License` でも互換認識されます）  
      （産業用プロトコル仮想スレーブを利用する場合は、対応する `TermAddIn_<Ext>.License` も同じフォルダへ配置します）  
-     （エクスプローラーのアドレスバーに `%USERPROFILE%\Desktop\Monaca` と入力して開くか、デスクトップ上の `Monaca` フォルダを開きます）
-   * ※ `TermEmulator.exe` と同じフォルダ、または環境設定で変更した設定フォルダへの配置にも対応しています。
+     （エクスプローラーのアドレスバーに `%USERPROFILE%\Desktop\Monaca\License` と入力して開くか、デスクトップ上の `Monaca` フォルダ内に `License` フォルダを作成して開きます）
+   * ※ 環境設定で変更した設定フォルダ配下の `License` フォルダ（または直下）、および `TermEmulator.exe` と同じフォルダへの配置にも対応しています。
 2. **ライセンスの有効化（アクティベーション）**:
-   * ライセンスファイルを配置後、`TermEmulator.exe` を起動（または再起動）すると、ライセンスが自動的に認識・認証され、下部ステータスバーに `ライセンス認証済` と表示されます。
+   * ライセンスファイルを配置後、`TermEmulator.exe` を起動（または再起動）すると、ライセンスが自動的に認識・認証され、下部ステータスバーに `ライセンス認証済 (<利用者名>)` と表示されます。
    * 有効期限内であれば時間制限なくすべての機能をご利用いただけます。
 
 ---

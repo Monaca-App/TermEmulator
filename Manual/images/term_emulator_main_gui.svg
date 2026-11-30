@@ -139,11 +139,11 @@
       <rect x="16" y="9" width="14" height="14" rx="2" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="1" />
       <path d="M 19 16 L 22 19 L 27 12" stroke="#0078D7" stroke-width="2" fill="none" />
       <text x="66" y="20" class="mono" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">E0</text>
-      <text x="94" y="20" class="ui" font-size="11" font-weight="700" fill="#FFFFFF">SCPI Virtual DMM</text>
+      <text x="94" y="20" class="ui" font-size="11" font-weight="700" fill="#FFFFFF">SCPI DMM-6500</text>
       <text x="240" y="20" class="ui" font-size="10.5" fill="#FFFFFF">TCP サーバー仮想機器</text>
       <text x="376" y="20" class="mono" font-size="10.5" fill="#FFFFFF">TCP 127.0.0.1:5025</text>
       <text x="540" y="20" class="mono" font-size="10.5" fill="#FFFFFF">-</text>
-      <text x="624" y="20" class="ui" font-size="10.5" font-weight="700" fill="#DCFCE7">稼働中</text>
+      <text x="624" y="20" class="ui" font-size="10.5" font-weight="700" fill="#DCFCE7">接続中 (1)</text>
       <text x="712" y="20" class="mono" font-size="10.5" fill="#FFFFFF">1,420 / 3,840</text>
       <text x="844" y="20" class="mono" font-size="10.5" fill="#FFFFFF">142</text>
     </g>
@@ -158,7 +158,7 @@
       <text x="240" y="20" class="ui" font-size="10.5" fill="#334155">TCP サーバー仮想機器</text>
       <text x="376" y="20" class="mono" font-size="10.5" fill="#0F172A">TCP 0.0.0.0:502</text>
       <text x="540" y="20" class="mono" font-size="10.5" font-weight="700" fill="#1D4ED8">Modbus</text>
-      <text x="624" y="20" class="ui" font-size="10.5" font-weight="700" fill="#15803D">稼働中</text>
+      <text x="624" y="20" class="ui" font-size="10.5" font-weight="700" fill="#15803D">接続中 (1)</text>
       <text x="712" y="20" class="mono" font-size="10.5" fill="#334155">10,200 / 12,750</text>
       <text x="844" y="20" class="mono" font-size="10.5" fill="#334155">850</text>
     </g>
@@ -173,7 +173,7 @@
       <text x="240" y="20" class="ui" font-size="10.5" fill="#334155">TCP サーバー仮想機器</text>
       <text x="376" y="20" class="mono" font-size="10.5" fill="#0F172A">TCP 0.0.0.0:5000</text>
       <text x="540" y="20" class="mono" font-size="10.5" font-weight="700" fill="#1D4ED8">MelsecMc3E</text>
-      <text x="624" y="20" class="ui" font-size="10.5" font-weight="700" fill="#15803D">稼働中</text>
+      <text x="624" y="20" class="ui" font-size="10.5" font-weight="700" fill="#0284C7">待受中</text>
       <text x="712" y="20" class="mono" font-size="10.5" fill="#334155">1,344 / 1,600</text>
       <text x="844" y="20" class="mono" font-size="10.5" fill="#334155">64</text>
     </g>
@@ -199,5 +199,5 @@
   <!-- ステータスバー (実画面と同一フォーマット) -->
   <rect x="21" y="409" width="918" height="30" fill="#F1F5F9" />
   <line x1="21" y1="409" x2="939" y2="409" stroke="#CBD5E1" stroke-width="1" />
-  <text x="32" y="428" class="ui" font-size="10.5" fill="#0F172A">稼働: 3 / 4 チャネル | 累計TX: 18,190 B | 累計RX: 12,964 B | 有効拡張: Modbus, MELSEC, MC 3E, Telnet, OMRON, KEYENCE | ライセンス認証済 (monaca.app.store)</text>
+  <text x="32" y="428" class="ui" font-size="9.8" fill="#0F172A">稼働: 3 / 4 チャネル | 累計TX: 18,190 B | 累計RX: 12,964 B | 有効拡張: Modbus, MELSEC, MC 3E, Telnet, OMRON, KEYENCE, LXI Raw | ライセンス認証済 (Standard)</text>
 </svg>
