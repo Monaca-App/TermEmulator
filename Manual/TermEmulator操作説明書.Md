@@ -616,18 +616,18 @@ sequenceDiagram
 
 | 対象プロトコル / タブ | 必須拡張ライセンス（相互共用） | 主な模擬対象 | 専用取扱説明書 |
 | :--- | :--- | :--- | :--- |
-| **`[Modbus]` タブ** | `TermAddIn_Modbus.License` | Modbus TCP / RTU / ASCII 仮想スレーブ（FC01〜FC17・例外応答模擬） | [Modbus アドイン取扱説明書](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/Modbus/Modbus取扱説明書.Md) |
-| **`[MELSEC]` タブ** | `TermAddIn_Melco.License` | 三菱電機 MELSEC 計算機リンク（形式 1 / 形式 4・NAK 模擬） | [Melco アドイン取扱説明書](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/Melco/Melco取扱説明書.Md) |
-| **`[MC 3E]` タブ** | `TermAddIn_MelcoMC.License` | 三菱電機 MELSEC MC プロトコル QnA 互換 3E（Binary/ASCII・終了コード模擬） | [MelcoMC アドイン取扱説明書](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/MelcoMC/MelcoMC取扱説明書.Md) |
-| **`[Telnet]` タブ** | `TermAddIn_Telnet.License` | Telnet NVT / Raw Shell 仮想サーバー（ログイン認証・シェル・ルール連携） | [Telnet アドイン取扱説明書](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/Telnet/Telnet取扱説明書.Md) |
-| **`[OMRON]` タブ** | `TermAddIn_Omron.License` | オムロン FINS (UDP/TCP) / シリアル HostLink 仮想スレーブ（MRES/SRES 模擬） | [Omron アドイン取扱説明書](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/Omron/Omron取扱説明書.Md) |
-| **`[KEYENCE]` タブ** | `TermAddIn_Keyence.License` | キーエンス KV 上位リンク（Ethernet/Serial・`E0`〜`E6` 模擬） | [Keyence アドイン取扱説明書](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/Keyence/Keyence取扱説明書.Md) |
-| **`[LXI Raw]` タブ** | `TermAddIn_LxiRaw.License` | SCPI Raw Socket 仮想計測器（`5025`・共通 LXI スレーブ設定） | [LxiRaw アドイン取扱説明書](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/LxiRaw/LxiRaw取扱説明書.Md) |
-| **`[LXI VXI-11]` タブ** | `TermAddIn_LxiVxi11.License` | VXI-11 仮想計測器（共通 LXI スレーブ設定） | [LxiVxi11 アドイン取扱説明書](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/LxiVxi11/LxiVxi11取扱説明書.Md) |
-| **`[LXI HiSLIP]` タブ** | `TermAddIn_LxiHiSlip.License` | HiSLIP 仮想計測器（`4880`・共通 LXI スレーブ設定） | [LxiHiSlip アドイン取扱説明書](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/LxiHiSlip/LxiHiSlip取扱説明書.Md) |
-| **`[LXI Event]` タブ** | `TermAddIn_LxiEvent.License` | LXI Event Messaging 仮想模擬（共通 LXI スレーブ設定） | [LxiEvent アドイン取扱説明書](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/LxiEvent/LxiEvent取扱説明書.Md) |
-| **`[LXI Sync]` タブ** | `TermAddIn_LxiSync.License` | LXI Sync 仮想計測器（共通 LXI スレーブ設定） | [LxiSync アドイン取扱説明書](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/LxiSync/LxiSync取扱説明書.Md) |
-| **`[LXI Multi]` タブ** | `TermAddIn_LxiMulti.License` | LXI Multi 仮想計測器（共通 LXI スレーブ設定） | [LxiMulti アドイン取扱説明書](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/LxiMulti/LxiMulti取扱説明書.Md) |
+| **`[Modbus]` タブ** | `TermAddIn_Modbus.License` | Modbus TCP / RTU / ASCII 仮想スレーブ（FC01〜FC17・例外応答模擬） | [Modbus アドイン取扱説明書](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/PLC/Modbus/Modbus取扱説明書.Md) |
+| **`[MELSEC]` タブ** | `TermAddIn_Melco.License` | 三菱電機 MELSEC 計算機リンク（形式 1 / 形式 4・NAK 模擬） | [Melco アドイン取扱説明書](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/PLC/Melco/Melco取扱説明書.Md) |
+| **`[MC 3E]` タブ** | `TermAddIn_MelcoMC.License` | 三菱電機 MELSEC MC プロトコル QnA 互換 3E（Binary/ASCII・終了コード模擬） | [MelcoMC アドイン取扱説明書](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/PLC/MelcoMC/MelcoMC取扱説明書.Md) |
+| **`[Telnet]` タブ** | `TermAddIn_Telnet.License` | Telnet NVT / Raw Shell 仮想サーバー（ログイン認証・シェル・ルール連携） | [Telnet アドイン取扱説明書](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/General/Telnet/Telnet取扱説明書.Md) |
+| **`[OMRON]` タブ** | `TermAddIn_Omron.License` | オムロン FINS (UDP/TCP) / シリアル HostLink 仮想スレーブ（MRES/SRES 模擬） | [Omron アドイン取扱説明書](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/PLC/Omron/Omron取扱説明書.Md) |
+| **`[KEYENCE]` タブ** | `TermAddIn_Keyence.License` | キーエンス KV 上位リンク（Ethernet/Serial・`E0`〜`E6` 模擬） | [Keyence アドイン取扱説明書](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/PLC/Keyence/Keyence取扱説明書.Md) |
+| **`[LXI Raw]` タブ** | `TermAddIn_LxiRaw.License` | SCPI Raw Socket 仮想計測器（`5025`・共通 LXI スレーブ設定） | [LxiRaw アドイン取扱説明書](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/LXI/LxiRaw/LxiRaw取扱説明書.Md) |
+| **`[LXI VXI-11]` タブ** | `TermAddIn_LxiVxi11.License` | VXI-11 仮想計測器（共通 LXI スレーブ設定） | [LxiVxi11 アドイン取扱説明書](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/LXI/LxiVxi11/LxiVxi11取扱説明書.Md) |
+| **`[LXI HiSLIP]` タブ** | `TermAddIn_LxiHiSlip.License` | HiSLIP 仮想計測器（`4880`・共通 LXI スレーブ設定） | [LxiHiSlip アドイン取扱説明書](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/LXI/LxiHiSlip/LxiHiSlip取扱説明書.Md) |
+| **`[LXI Event]` タブ** | `TermAddIn_LxiEvent.License` | LXI Event Messaging 仮想模擬（共通 LXI スレーブ設定） | [LxiEvent アドイン取扱説明書](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/LXI/LxiEvent/LxiEvent取扱説明書.Md) |
+| **`[LXI Sync]` タブ** | `TermAddIn_LxiSync.License` | LXI Sync 仮想計測器（共通 LXI スレーブ設定） | [LxiSync アドイン取扱説明書](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/LXI/LxiSync/LxiSync取扱説明書.Md) |
+| **`[LXI Multi]` タブ** | `TermAddIn_LxiMulti.License` | LXI Multi 仮想計測器（共通 LXI スレーブ設定） | [LxiMulti アドイン取扱説明書](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/LXI/LxiMulti/LxiMulti取扱説明書.Md) |
 
 ---
 
