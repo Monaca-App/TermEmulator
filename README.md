@@ -132,6 +132,8 @@ flowchart LR
 
 ## 🖥️ 6 画面分割 GUI の構成と操作方法
 
+![Monaca TermEmulator メイン画面](./Manual/images/term_emulator_main_gui.svg)
+
 > [!TIP]
 > **📘 GUI 画面・専用タブ図解付き詳細マニュアル**  
 > 6 つの各ウィンドウ、チャネル設定の基本 4 タブ、および 12 種の産業用・計測器プロトコル専用設定タブの画面イメージ付き操作手順については、 **[TermEmulator 操作説明書](./Manual/TermEmulator操作説明書.Md)** をご覧ください。
