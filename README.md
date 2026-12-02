@@ -220,7 +220,7 @@ TermEmulator.exe run --duration-ms 60000
   実行前にファイル（`setup.exe` / `TermEmulator.Setup.msi` / ZIP 等）を右クリックして **「プロパティ」** を開き、「全般」タブ下部の **「許可する」** （または「ブロックの解除」）にチェックを入れて **「OK」** を押してから実行してください。
 
 ### アンインストール手順
-* 稼働中の `TermEmulator.exe` を終了した上で、Windows の「設定」>「アプリ」>「インストールされているアプリ」（または「コントロールパネル」の「プログラムと機能」）から **`TermEmulator.Setup`** を選択してアンインストールしてください（OS のデバイスマネージャーやシステムフォルダにドライバ等は一切残りません）。
+* 稼働中の `TermEmulator.exe` を終了した上で、Windows の「設定」>「アプリ」>「インストールされているアプリ」（または「コントロールパネル」の「プログラムと機能」）から **`Monaca TermEmulator`** を選択してアンインストールしてください（OS のデバイスマネージャーやシステムフォルダにドライバ等は一切残りません）。
 
 ---
 
@@ -258,7 +258,7 @@ TermEmulator.exe run --duration-ms 60000
 
 > [!NOTE]
 > **試用動作（10 分間期間限定版）および 2 段階ライセンス体系について**  
-> 日付指定による無料評価期間は廃止しております。ライセンスファイル（`TermEmulator.License`）がない場合、または無効な場合は **10 分間の期間限定版** として動作し、本体機能および全 12 種の産業用・計測器プロトコル仮想スレーブを試用できます（10 分経過後に通知を表示して全チャネルの通信を停止・操作をロックします）。
+> ライセンスファイル（`TermEmulator.License`）がない場合、または無効な場合は **10 分間の期間限定版** として動作し、本体機能および全 12 種の産業用・計測器プロトコル仮想スレーブを試用できます（10 分経過後に通知を表示して全チャネルの通信を停止・操作をロックします）。
 
 用途や利用期間に合わせて、一括購入（買い切り）またはサブスクリプション（月額・週額）からお選びいただけます。  
 メールアドレスの誤入力によるライセンス不着を防ぐため、 **事前のメールアドレス確認** を行った上で、 **Stripe** による安全なオンライン決済へご案内いたします（表記価格はすべて税別です）。
@@ -271,9 +271,9 @@ TermEmulator.exe run --duration-ms 60000
 | **月額サブスクリプション**<br>月単位で利用できる定期プランです。中長期のプロジェクトにおすすめです。 | **¥17,600** / 月 | [👉 月額プランに申し込む](https://stripe-license-generator.y-nakai-5a3.workers.dev/?target=emulator) |
 | **週額サブスクリプション**<br>週単位で手軽に利用できるプランです。短期評価や単発テストにおすすめです。 | **¥6,000** / 週 | [👉 週額プランに申し込む](https://stripe-license-generator.y-nakai-5a3.workers.dev/?target=emulator) |
 
-### 2. 産業用プロトコル仮想スレーブ拡張ライセンス（`TermAddIn` と完全共用）
+### 2. 産業用・計測器プロトコル仮想スレーブ拡張ライセンス（`TermAddIn` と完全共用）
 
-以下の産業用プロトコル仮想スレーブおよび専用設定タブは、 **[TermAddIn](https://github.com/Monaca-App/TermAddIn)** 用の各エクステンションライセンスを **追加購入なしでそのまま共用** できます。
+以下の全 12 種のプロトコル仮想スレーブおよび専用設定タブは、 **[TermAddIn](https://github.com/Monaca-App/TermAddIn)** 用の各エクステンションライセンスを **追加購入なしでそのまま共用** できます。
 
 | 対象プロトコル（エクステンション） | 対応ライセンスファイル | 価格プラン（一括 / 月額 / 週額・税別） | お申込み |
 | :--- | :--- | :---: | :---: |
@@ -288,7 +288,7 @@ TermEmulator.exe run --duration-ms 60000
 | **[LXI HiSLIP](https://github.com/Monaca-App/TermAddIn_LxiHiSlip)** | `TermAddIn_LxiHiSlip.License` | **¥49,000** / ¥4,400 / ¥1,500 | [👉 製品ページへ](https://github.com/Monaca-App/TermAddIn_LxiHiSlip) |
 | **[LXI Event](https://github.com/Monaca-App/TermAddIn_LxiEvent)** | `TermAddIn_LxiEvent.License` | **¥32,000** / ¥3,000 / ¥1,000 | [👉 製品ページへ](https://github.com/Monaca-App/TermAddIn_LxiEvent) |
 | **[LXI Sync](https://github.com/Monaca-App/TermAddIn_LxiSync)** | `TermAddIn_LxiSync.License` | **¥49,000** / ¥4,400 / ¥1,500 | [👉 製品ページへ](https://github.com/Monaca-App/TermAddIn_LxiSync) |
-| **[LXI Multi](https://github.com/Monaca-App/TermAddIn_LxiMulti)** | `TermAddIn_LxiMulti.License` | **¥49,000** / ¥4,400 / ¥1,500 | [👉 製品ページへ](https://github.com/Monaca-App/TermAddIn_LxiMulti) |
+| **[LXI Multi](https://github.com/Monaca-App/TermAddIn_LxiMulti)** | `TermAddIn_LxiMulti.License` | **¥32,000** / ¥3,000 / ¥1,000 | [👉 製品ページへ](https://github.com/Monaca-App/TermAddIn_LxiMulti) |
 
 ### 📋 ご購入・ライセンス発行の流れ
 1. **メールアドレス確認**: お申込みリンクから、ライセンスファイルを受信するメールアドレスを入力して送信します。
