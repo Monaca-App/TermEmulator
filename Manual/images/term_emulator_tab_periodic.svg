@@ -43,7 +43,7 @@
   <!-- Row 0 -->
   <text x="92" y="92" class="lbl">チャネル名:</text>
   <rect x="98" y="76" width="225" height="23" class="inp" />
-  <text x="106" y="92" class="ui" font-size="11" fill="#0F172A">SCPI DMM-6500</text>
+  <text x="106" y="92" class="ui" font-size="11" fill="#0F172A">SCPI Virtual DMM</text>
 
   <text x="410" y="92" class="lbl">動作モード:</text>
   <rect x="416" y="76" width="250" height="23" class="inp" />
@@ -177,6 +177,7 @@
   </g>
 
   <!-- 下部ボタンバー -->
+  <text x="32" y="546" class="mono" font-size="9.8" fill="#475569">実装配置: tool/TermEmulator/Forms/EmulatorChannelDialog.cs (_tabPeriodic / _grpPeriodic) + Simulation/PeriodicScenarioEmitter.cs</text>
   <rect x="676" y="526" width="92" height="28" rx="4" fill="#FFFFFF" stroke="#0078D7" stroke-width="1.5" />
   <text x="722" y="544" class="ui" font-size="11.5" font-weight="700" fill="#0F172A" text-anchor="middle">OK</text>
   <rect x="776" y="526" width="92" height="28" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.1" />
