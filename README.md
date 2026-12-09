@@ -15,7 +15,7 @@
 
 ## 📖 概要
 
-**TermEmulator** は、高価な計測器・大型装置組み込み済みの PLC・組込基板・ネットワーク機器が手元にない環境でも、PC 1 台で **シリアル・TCP / UDP（IPv4 / IPv6 DualMode 同時待受対応）・名前付きパイプ・ドライバレス仮想 COM の全 10 モード待受＆透過インラインプロキシ** 、 **汎用ルール自動応答＆標準 5 プリセット** 、 **実機では再現困難な通信異常（遅延・無応答・分割・破損・切断）テスト** 、 **実機通信ログからの 1 クリック自動モック生成** 、および **マルチベンダ産業用・計測器 12 プロトコル（PLC / Telnet 6 種 ＋ LXI 6 種）の仮想スレーブ＆共有デバイスメモリ監視** を実現する独立型の **汎用通信デバッグ・仮想機器／PLC シミュレータ** です。
+**TermEmulator** は、高価な計測器・大型装置組み込み済みの PLC・組込基板・ネットワーク機器が手元にない環境でも、PC 1 台で **シリアル・TCP / UDP（IPv4 / IPv6 DualMode 同時待受対応）・名前付きパイプ・ドライバレス仮想 COM の全 10 モード待受＆透過インラインプロキシ** 、 **汎用ルール自動応答＆標準 6 プリセット（MultiLxi 含む）** 、 **実機では再現困難な通信異常（遅延・無応答・分割・破損・切断）テスト** 、 **実機通信ログからの 1 クリック自動モック生成** 、および **マルチベンダ産業用・計測器 12 プロトコル（PLC / Telnet 6 種 ＋ LXI 6 種）の仮想スレーブ＆共有デバイスメモリ監視** を実現する独立型の **汎用通信デバッグ・仮想機器／PLC シミュレータ** です。
 
 Excel 通信制御アドイン **[TermAddIn](https://github.com/Monaca-App/TermAddIn)** や姉妹ツール **[c2c](https://github.com/Monaca-App/c2c)** とのシームレス連携はもちろん、Tera Term・PuTTY・Python・C# / C++ プログラム・LabVIEW・Node-RED・SCADA・各種 PLC エンジニアリングツールなど、 **あらゆる外部クライアントおよび実機ハードウェアの対向検証環境** として単体で活用できます。
 
@@ -24,7 +24,7 @@ Excel 通信制御アドイン **[TermAddIn](https://github.com/Monaca-App/TermA
 > **「実機手配待ちゼロ・異常系テスト自在・ログから 1 クリックで仮想機器化 —— 単機能 6 画面分割 UI と 2 段階ライセンスで現場開発を加速」**
 > 
 > * **1 画面詰め込みを排した単機能 6 画面マルチウィンドウ設計**: ダッシュボード・通信モニター・手動コンソール・チャネル設定・共有デバイスメモリ監視（複数ウィンドウ同時表示対応）・自動モック生成を用途別の独立画面へ分離。各画面の位置・サイズはモニター環境に合わせて自動記憶されます。
-> * **無駄のない 2 段階ライセンス ＆ TermAddIn ライセンス完全共用**: 本体ライセンス（`TermEmulator.License`）のみで全 10 通信モード・自動応答・5 種プリセット・異常注入・自動モックがすべて利用でき、さらに既存の **`TermAddIn_*.License` をそのまま配置するだけで追加費用なしに該当 PLC プロトコルの専用仮想スレーブと設定タブが自動解放** されます（ライセンス未配置・無効時は 10 分間の期間限定版として全機能を試用可能）。
+> * **無駄のない 2 段階ライセンス ＆ TermAddIn ライセンス完全共用**: 本体ライセンス（`TermEmulator.License`）のみで全 10 通信モード・自動応答・標準 6 プリセット（MultiLxi 含む）・異常注入・自動モックがすべて利用でき、さらに既存の **`TermAddIn_*.License` をそのまま配置するだけで追加費用なしに該当 PLC / LXI プロトコルの専用仮想スレーブと設定タブが自動解放** されます（ライセンス未配置・無効時は 10 分間の期間限定版として全機能を試用可能）。
 
 ```mermaid
 flowchart LR
@@ -35,7 +35,7 @@ flowchart LR
 
     subgraph EmuCore ["Monaca TermEmulator 統合エミュレーション基盤"]
         Trans["全 10 通信・インラインプロキシ ／ 仮想COM / 物理COM / TCP / UDP / Pipe"]
-        Engine["自動応答ルール・5種プリセット ／ 7種チェックサム・周期シナリオ送信"]
+        Engine["自動応答ルール・6種プリセット ／ 7種チェックサム・周期シナリオ送信"]
         Slaves["産業用・計測器 12 プロトコル仮想スレーブ ／ 共有仮想デバイスメモリ連動"]
         Chaos["異常系テスト ＆ 自動モック学習 ／ 遅延 / 無応答 / 分割 / CRC破損 / 切断"]
     end
@@ -64,10 +64,10 @@ flowchart LR
 ### 2. 汎用ルール自動応答・動的トークン展開・7 種チェックサム自動計算
 * ASCII 完全一致（`ExactAscii`）・前方一致（`PrefixAscii`）・部分一致（`ContainsAscii`）・正規表現キャプチャ（`RegexAscii`）・任意バイトマスク対応 HEX パターン（`WildcardHex`）・固定バイト長一致（`FixedLength`）の全 6 方式で要求を照合します。
 * 応答電文には `$CAP1$`〜`$CAP9$`（正規表現グループ）、`$TIME$` / `$DATE$`（現在日時）、`$SEQ$`（連番）、`$RAND:min,max$` / `$RANDF:min,max$`（乱数）、`$MEM:D100$`（仮想メモリ参照）、`$ECHO$`（受信エコー）を動的展開でき、末尾へ **`Crc16Modbus`・`Crc16Ccitt`・`LrcAscii`・`Sum8AsciiHex`・`Sum8Binary`・`XorBcc`（BCC / HostLink FCS）・`NmeaXor`** の全 7 種チェックサムを自動付与できます（受信時の仮想メモリ書込式 `D100=$CAP1$` 等にも対応）。
-* 本体標準で **5 種の即戦力プリセット（SCPI 計測器、電子天秤、2 次元・バーコードリーダ、AT コマンドモデム、NMEA-0183 GPS 受信機）** をワンクリック追加できます。
+* 本体標準で **全 6 種の即戦力プリセット（SCPI 計測器、電子天秤、2 次元・バーコードリーダ、AT コマンドモデム、NMEA-0183 GPS 受信機、マルチ LXI 計測器）** をワンクリック追加できます。
 
 ### 3. マルチベンダ産業用・計測器 12 プロトコル仮想スレーブ ＆ 共有デバイスメモリ
-* **Modbus（TCP / RTU / ASCII）** 、 **三菱電機 MELSEC 計算機リンク（形式 1 / 形式 4）** 、 **MELSEC MC プロトコル（3E Binary / ASCII）** 、 **Telnet 仮想サーバー** 、 **オムロン FINS / HostLink** 、 **キーエンス KV 上位リンク** の PLC / Telnet 系 6 種に加え、 **LXI 系 6 種（LXI Raw / LXI VXI-11 / LXI HiSLIP / LXI Event / LXI Multi / LXI Sync）** の全 12 種の公式仮想スレーブに対応します。
+* **Modbus（TCP / RTU / ASCII）** 、 **三菱電機 MELSEC 計算機リンク（形式 1〜形式 5：ASCII 形式 1〜4 ＋ バイナリ形式 5 `DLE STX...DLE ETX`）** 、 **MELSEC MC プロトコル（3E/4E Binary / ASCII）** 、 **Telnet 仮想サーバー** 、 **オムロン FINS / HostLink** 、 **キーエンス KV 上位リンク** の PLC / Telnet 系 6 種に加え、 **LXI 系 6 種（LXI Raw / LXI VXI-11 / LXI HiSLIP / LXI Event / LXI Multi / LXI Sync）** の全 12 種の公式仮想スレーブに対応します。
 * 複数チャネル・異なるメーカの PLC スレーブ間で同一の **共有仮想デバイスメモリ** を参照できるため、「Modbus 側で書き込んだレジスタ値を MELSEC 側やキーエンス KV 側から読み出す」といった設備連動シミュレーションも PC 1 台で完結します。
 
 ### 4. 実機では再現できない異常系・回線品質エミュレーション（Fault Injection）
@@ -115,9 +115,9 @@ flowchart LR
 
 | プロトコル区分 | 専用タブ名 | 主な対応コマンド・フレーム仕様 | 共用可能な拡張ライセンス |
 | :--- | :---: | :--- | :--- |
-| **[Modbus](https://github.com/Monaca-App/TermAddIn_Modbus)** | `[Modbus]` | TCP（MBAP）/ RTU（CRC-16）/ ASCII（LRC）、FC01〜06・FC15・FC16、局番・ブロードキャスト・強制例外コード応答 | `TermAddIn_Modbus.License` |
-| **[MELSEC 計算機リンク](https://github.com/Monaca-App/TermAddIn_Melco)** | `[MELSEC]` | 形式 1 / 形式 4（ASCII）、`BR` / `WR` / `BW` / `WW` / `BT` 折返し、サムチェック・強制 NAK 応答 | `TermAddIn_Melco.License` |
-| **[MELSEC MC 3E](https://github.com/Monaca-App/TermAddIn_MelcoMC)** | `[MC 3E]` | QnA 互換 3E フレーム（Binary / ASCII、TCP / UDP）、一括読出 `0401`・書込 `1401`・折返し `0619`、経路照合・強制終了コード | `TermAddIn_MelcoMC.License` |
+| **[Modbus](https://github.com/Monaca-App/TermAddIn_Modbus)** | `[Modbus]` | TCP（MBAP）/ RTU（CRC-16）/ ASCII（LRC）、FC01〜06・FC15・FC16・FC23 (0x17)、局番・ブロードキャスト・強制例外コード応答 | `TermAddIn_Modbus.License` |
+| **[MELSEC 計算機リンク](https://github.com/Monaca-App/TermAddIn_Melco)** | `[MELSEC]` | 形式 1〜形式 5（ASCII 形式 1〜4 ＋ バイナリ形式 5 `DLE STX...DLE ETX`）、`BR` / `WR` / `BW` / `WW` / `BT` 折返し、サムチェック・強制 NAK 応答 | `TermAddIn_Melco.License` |
+| **[MELSEC MC 3E/4E](https://github.com/Monaca-App/TermAddIn_MelcoMC)** | `[MC 3E]` | QnA 互換 3E/4E フレーム（Binary / ASCII、TCP / UDP）、一括読出 `0401`・書込 `1401`・折返し `0619`、経路照合・強制終了コード | `TermAddIn_MelcoMC.License` |
 | **[Telnet サーバー](https://github.com/Monaca-App/TermAddIn_Telnet)** | `[Telnet]` | NVT（IAC 自動応答）/ Raw Shell、初期バナー、`login:` / `Password:` 対話認証、組み込みコマンド（`help`/`ver`/`date`/`status`/`exit`）＋ルール連携 | `TermAddIn_Telnet.License` |
 | **[OMRON FINS / HostLink](https://github.com/Monaca-App/TermAddIn_Omron)** | `[OMRON]` | FINS/UDP・FINS/TCP（自動ノード通知ハンドシェイク）・HostLink（FA / C モード FCS）、DM / CIO / WR / HR / AR / EM 読書き | `TermAddIn_Omron.License` |
 | **[KEYENCE KV 上位リンク](https://github.com/Monaca-App/TermAddIn_Keyence)** | `[KEYENCE]` | TCP / UDP（8501）＆シリアル、`CR`/`CQ`、`?K`（KV-8000=`57` 等）/`?M`、`RD`/`RDS`/`WR`/`WRS`/`ST`/`RS`（`.U/.S/.H/.D/.L` 対応）、`E0`〜`E6` 応答 | `TermAddIn_Keyence.License` |
@@ -140,7 +140,7 @@ flowchart LR
 
 | 画面番号 | ウィンドウ名称 | 主な役割と操作ポイント |
 | :---: | :--- | :--- |
-| **画面 ①** | **メイン画面（ダッシュボード）** | **`全開始`** （各チャネルの起動時自動開始チェック設定を維持したまま登録済み全チャネルを一括待受開始）／ **`全停止`** 、非破壊でのチャネル **`+ 追加`** ・ **`設定編集`** ・ **`削除`** 、5 種 **`プリセット`** 追加、プロファイル入出力、および画面 ②〜⑥ の呼び出しを行います。 |
+| **画面 ①** | **メイン画面（ダッシュボード）** | **`全開始`** （各チャネルの起動時自動開始チェック設定を維持したまま登録済み全チャネルを一括待受開始）／ **`全停止`** 、非破壊でのチャネル **`+ 追加`** ・ **`設定編集`** ・ **`削除`** 、全 6 種 **`プリセット`** 追加、プロファイル入出力、および画面 ②〜⑥ の呼び出しを行います。 |
 | **画面 ②** | **リアルタイム通信モニター** | チャネル別・全 7 区分フィルタ（すべて / `RX` / `TX` / `FWD` / `DROP` / `CORRUPT` / `EMIT`）・キーワード別の絞り込み、一時停止、選択フレームの **HEX ＋ 可視 ASCII 並列詳細ダンプ** 、CSV 保存を行います。 |
 | **画面 ③** | **手動対話コンソール** | 稼働中チャネルへの任意 ASCII / HEX フレーム即時送信（`F9` キー / `Enter`、プロキシ A/B 宛先選択・リアルタイム送信プレビューバー対応）および **クイック送信 8 スロット（`F1`〜`F8`）** のワンクリック送出を行います。 |
 | **画面 ④** | **チャネル設定ダイアログ** | 上部ヘッダの **`プロトコル`** コンボ連動による産業用プロトコル有効化・タブ表示切替と、基本 4 タブ（ **`接続・フレーミング`** ／ **`自動応答ルール`** ［`マクロ書式 ▼` 挿入補助付き］／ **`異常注入`** ／ **`定周期`** ）を編集します（キャンセル時は元設定を完全保持）。 |
@@ -156,9 +156,10 @@ flowchart LR
 | コマンド構文 | 役割・動作内容 |
 | :--- | :--- |
 | `TermEmulator.exe --window-init` | 保存済みの全ウィンドウ表示位置・サイズを初期状態へリセットして起動します。 |
+| `TermEmulator.exe --file=<File.temu.xml>` （または `/FILE=` / 位置引数） | 指定した `.temu.xml` を既存設定（`Setting.xml`）を上書きせず一時適用モードで GUI 起動します。既に起動中のインスタンスがある場合は Named Pipe IPC 経由でプロファイルを即時リロードします。 |
 | `TermEmulator.exe list` | 登録済みの全チャネル構成（ID・有効状態・名称・モード・エンドポイント・プロトコル）を表示します。 |
 | `TermEmulator.exe add [--name <Name>] [--mode <Mode>] [--port <Port>] [--com <COMx>] [--pipe <Pipe>] [--target <Target>] [--protocol <Key>] [--serial/--tcp/--udp/--preset/--unit/--station/--node/--serial-tcp-proxy/--fault-corrupt-every]` | 新しい仮想チャネルを追加して保存します（ショートハンド・プロトコル識別子・異常注入オプション対応）。 |
-| `TermEmulator.exe preset <ScpiDmm\|ElectronicBalance\|BarcodeReader\|AtModem\|NmeaGps> [--port <Port> \| --com <COMx>]` | 標準 5 種デバイスプリセット（短縮名 `Scpi` / `Balance` / `Barcode` / `Modem` / `Gps` も可）からチャネルを作成・追加します。 |
+| `TermEmulator.exe preset <ScpiDmm\|ElectronicBalance\|BarcodeReader\|AtModem\|NmeaGps\|MultiLxi> [--port <Port> \| --com <COMx>]` | 標準 6 種デバイスプリセット（短縮名 `Scpi` / `Balance` / `Barcode` / `Modem` / `Gps` / `Lxi` も可）からチャネルを作成・追加します。 |
 | `TermEmulator.exe automock --input <LogPath> [--output \| --out <Out.temu.xml>] [--max-ms <Ms>]` | 通信ログファイルを解析して自動モックプロファイル（`.temu.xml`）を生成します。 |
 | `TermEmulator.exe import <File.temu.xml>` / `export [<E0\|0>] <File.temu.xml>` | チャネル設定プロファイル（`.temu.xml`）のインポート追加、全チャネル一括または単一チャネル指定でのエクスポートを行います。 |
 | `TermEmulator.exe run [--profile <File.temu.xml>] [--duration-ms <Ms>]` | GUI を表示せずコンソール上で有効チャネルを起動して待受稼働します（ミリ秒指定で自動終了可）。 |
@@ -278,8 +279,8 @@ TermEmulator.exe run --duration-ms 60000
 | 対象プロトコル（エクステンション） | 対応ライセンスファイル | 価格プラン（一括 / 月額 / 週額・税別） | お申込み |
 | :--- | :--- | :---: | :---: |
 | **[Modbus（TCP / RTU / ASCII）](https://github.com/Monaca-App/TermAddIn_Modbus)** | `TermAddIn_Modbus.License` | **¥49,000** / ¥4,400 / ¥1,500 | [👉 購入手続きへ](https://stripe-license-generator.y-nakai-5a3.workers.dev/?target=modbus) |
-| **[MELSEC 計算機リンク（形式 1 / 形式 4）](https://github.com/Monaca-App/TermAddIn_Melco)** | `TermAddIn_Melco.License` | **¥32,000** / ¥3,000 / ¥1,000 | [👉 購入手続きへ](https://stripe-license-generator.y-nakai-5a3.workers.dev/?target=melco) |
-| **[MELSEC MC プロトコル（3E フレーム）](https://github.com/Monaca-App/TermAddIn_MelcoMC)** | `TermAddIn_MelcoMC.License` | **¥32,000** / ¥3,000 / ¥1,000 | [👉 購入手続きへ](https://stripe-license-generator.y-nakai-5a3.workers.dev/?target=melcomc) |
+| **[MELSEC 計算機リンク（形式 1〜形式 5：ASCII 形式 1〜4 ＋ バイナリ形式 5 `DLE STX...DLE ETX`）](https://github.com/Monaca-App/TermAddIn_Melco)** | `TermAddIn_Melco.License` | **¥32,000** / ¥3,000 / ¥1,000 | [👉 購入手続きへ](https://stripe-license-generator.y-nakai-5a3.workers.dev/?target=melco) |
+| **[MELSEC MC プロトコル（3E/4E フレーム）](https://github.com/Monaca-App/TermAddIn_MelcoMC)** | `TermAddIn_MelcoMC.License` | **¥32,000** / ¥3,000 / ¥1,000 | [👉 購入手続きへ](https://stripe-license-generator.y-nakai-5a3.workers.dev/?target=melcomc) |
 | **[Telnet 仮想サーバー](https://github.com/Monaca-App/TermAddIn_Telnet)** | `TermAddIn_Telnet.License` | **¥32,000** / ¥3,000 / ¥1,000 | [👉 購入手続きへ](https://stripe-license-generator.y-nakai-5a3.workers.dev/?target=telnet) |
 | **[OMRON FINS / HostLink](https://github.com/Monaca-App/TermAddIn_Omron)** | `TermAddIn_Omron.License` | **¥49,000** / ¥4,400 / ¥1,500 | [👉 購入手続きへ](https://stripe-license-generator.y-nakai-5a3.workers.dev/?target=omron) |
 | **[KEYENCE KV 上位リンク](https://github.com/Monaca-App/TermAddIn_Keyence)** | `TermAddIn_Keyence.License` | **¥49,000** / ¥4,400 / ¥1,500 | [👉 購入手続きへ](https://stripe-license-generator.y-nakai-5a3.workers.dev/?target=keyence) |
