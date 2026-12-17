@@ -1,0 +1,89 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 460" width="940" height="460">
+  <defs>
+    <style>
+      .f { font-family: "Segoe UI", "Yu Gothic UI", "Meiryo", sans-serif; }
+      .mono { font-family: Consolas, "Courier New", monospace; }
+      .title { font-size: 13px; font-weight: 700; fill: #0f172a; }
+      .sec { font-size: 12px; font-weight: 700; fill: #1e293b; }
+      .lbl { font-size: 11px; fill: #334155; }
+      .val { font-size: 11px; font-weight: 600; fill: #0f172a; }
+      .tag { font-size: 10px; font-weight: 700; fill: #ffffff; }
+    </style>
+    <filter id="sh" x="-2%" y="-2%" width="104%" height="106%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+
+  <rect width="940" height="460" fill="#eef2f6"/>
+  <rect x="16" y="14" width="908" height="432" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#sh)"/>
+
+  <path d="M24,14 H916 A8,8 0 0 1 924,22 V44 H16 V22 A8,8 0 0 1 24,14 Z" fill="#fef3c7"/>
+  <line x1="16" y1="44" x2="924" y2="44" stroke="#f59e0b"/>
+  <text x="32" y="33" class="f title">TermEmulator 改善イメージ — ワンクリック異常応答・c2c自動検出・仮想メモリ＋電文監視一体画面（D-3 / D-4 解消）</text>
+
+  <!-- Quick Fault Bar -->
+  <rect x="28" y="56" width="884" height="42" rx="6" fill="#fffbeb" stroke="#fcd34d"/>
+  <text x="42" y="81" class="f sec" style="fill:#92400e;">ワンクリック模擬バー:</text>
+  <rect x="184" y="63" width="128" height="28" rx="5" fill="#16a34a"/>
+  <text x="248" y="81" text-anchor="middle" class="f tag">▶ 稼働中 (MC:5002)</text>
+  <rect x="320" y="63" width="144" height="28" rx="5" fill="#0284c7"/>
+  <text x="392" y="81" text-anchor="middle" class="f tag">📋 接続先をコピー</text>
+  <rect x="472" y="63" width="146" height="28" rx="5" fill="#dc2626"/>
+  <text x="545" y="81" text-anchor="middle" class="f tag">⚡ 異常応答注入 ON</text>
+  <rect x="626" y="63" width="274" height="28" rx="5" fill="#ffffff" stroke="#fb923c"/>
+  <text x="763" y="81" text-anchor="middle" class="f val" style="font-size:10px;fill:#9a3412;">プリセット: [無応答] [NAK] [遅延 2s] [BCC破損]</text>
+
+  <!-- Left: 2-Stage Virtual Device Setup -->
+  <rect x="28" y="110" width="430" height="296" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="42" y="132" class="f sec">① かんたん仮想機器設定（基本・推奨デフォルト）</text>
+  <line x1="28" y1="140" x2="458" y2="140" stroke="#e2e8f0"/>
+
+  <text x="42" y="164" class="f lbl">模擬プロトコル:</text>
+  <rect x="164" y="149" width="276" height="22" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="174" y="164" class="f val">三菱 MC プロトコル (TCP:5002)  ▼</text>
+
+  <text x="42" y="194" class="f lbl">機器プリセット:</text>
+  <rect x="164" y="179" width="276" height="22" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="174" y="194" class="f val">検査ライン PLC（D0〜D199 模擬）  ▼</text>
+
+  <text x="42" y="224" class="f lbl">c2c 仮想 COM:</text>
+  <rect x="164" y="209" width="276" height="22" rx="4" fill="#e0f2fe" stroke="#0284c7"/>
+  <text x="174" y="224" class="f val" style="fill:#0369a1;">自動検出: COM10 ⇄ COM11 (D-4)  ▼</text>
+
+  <!-- Stage 2 Collapsible -->
+  <rect x="42" y="244" width="400" height="106" rx="5" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="4,2"/>
+  <text x="54" y="262" class="f val" style="font-size:10.5px;fill:#4338ca;">▶ ② 詳細設定（展開で微調整）</text>
+  <text x="54" y="280" class="f" style="font-size:9.8px;fill:#334155;">• 正規表現応答ルール・動的マクロ ($SEQ$, $RAND$, $TIME$)</text>
+  <text x="54" y="298" class="f" style="font-size:9.8px;fill:#334155;">• 応答遅延ジッタ (Min/Max ms)  • 文字化け / BCC・CRC 破損率</text>
+  <text x="54" y="316" class="f" style="font-size:9.8px;fill:#334155;">• LXI マルチキャスト / PTP 同期 / VXI-11 / HiSLIP 詳細</text>
+  <text x="54" y="334" class="f" style="font-size:9.8px;fill:#334155;">• 推奨デフォルトへ戻すボタン</text>
+
+  <rect x="42" y="360" width="400" height="34" rx="5" fill="#ecfdf5" stroke="#6ee7b7"/>
+  <text x="54" y="381" class="f val" style="font-size:10.5px;fill:#065f46;">✓ 起動時に TermAddIn 側へ接続先・c2c ペア情報を自動通知</text>
+
+  <!-- Right: Unified Virtual Memory + Traffic Monitor (D-3) -->
+  <rect x="472" y="110" width="440" height="296" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="486" y="132" class="f sec">仮想メモリ ＆ 送受信電文モニター（D-3: 3画面を一体統合）</text>
+  <line x1="472" y1="140" x2="912" y2="140" stroke="#e2e8f0"/>
+
+  <rect x="486" y="148" width="412" height="120" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+  <rect x="486" y="148" width="412" height="22" fill="#e2e8f0"/>
+  <text x="496" y="163" class="mono val">アドレス | 現在値 (DEC) | HEX    | 最終更新</text>
+  <rect x="487" y="170" width="410" height="22" fill="#e0f2fe"/>
+  <text x="496" y="185" class="mono val" style="fill:#0369a1;">D100     | 1234         | 0x04D2 | 17:25:10 (書込)</text>
+  <text x="496" y="207" class="mono lbl">D101     | 1 (OK Flag)  | 0x0001 | 17:25:10</text>
+  <text x="496" y="229" class="mono lbl">M10      | ON           | 0x0001 | 17:25:08</text>
+  <text x="496" y="253" class="f" style="font-size:9.5px;fill:#64748b;">※ クリックで値を直接書き換えて TermAddIn 側の読取動作を即テスト可能</text>
+
+  <rect x="486" y="278" width="412" height="114" rx="4" fill="#0f172a"/>
+  <text x="498" y="298" class="mono" style="font-size:10px;fill:#93c5fd;">17:25:10 [RX] MC_Write D100 = 1234</text>
+  <text x="498" y="316" class="mono" style="font-size:10px;fill:#a7f3d0;">17:25:10 [TX] 0000 (正常応答 / 2ms)</text>
+  <text x="498" y="336" class="mono" style="font-size:10px;fill:#fca5a5;">17:25:14 [異常注入] 無応答タイムアウト模擬 ➔ AddIn リトライ発生</text>
+  <text x="498" y="356" class="mono" style="font-size:10px;fill:#fde68a;">17:25:16 [TX] 0000 (再送成功)</text>
+
+  <!-- Status -->
+  <path d="M16,418 H924 V438 A8,8 0 0 1 916,446 H24 A8,8 0 0 1 16,438 Z" fill="#f1f5f9"/>
+  <line x1="16" y1="418" x2="924" y2="418" stroke="#cbd5e1"/>
+  <text x="28" y="436" class="f lbl">稼働チャネル: 1  |  送受信フレーム: 86  |  異常注入: ON (無応答模擬)</text>
+</svg>

@@ -1,5 +1,5 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="660" viewBox="0 0 900 660">
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="726" viewBox="0 0 900 726">
   <defs>
     <filter id="dlgShadow" x="-3%" y="-3%" width="106%" height="108%">
       <feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#0F172A" flood-opacity="0.16" />
@@ -14,16 +14,17 @@
       .grp { fill: #F8FAFC; stroke: #CBD5E1; stroke-width: 1.1; rx: 4; }
       .grp-hdr { font-family: 'Yu Gothic UI', 'Meiryo UI', sans-serif; font-size: 11px; font-weight: 700; fill: #0F172A; }
       .grp-hdr-dis { font-family: 'Yu Gothic UI', 'Meiryo UI', sans-serif; font-size: 11px; font-weight: 700; fill: #94A3B8; }
+      .btn-sm { fill: #FFFFFF; stroke: #94A3B8; stroke-width: 1; rx: 3; }
     </style>
   </defs>
 
   <!-- 背景 -->
-  <rect x="0" y="0" width="900" height="660" fill="#F1F5F9" rx="10" />
-  <text x="20" y="24" class="ui" font-size="13.5" font-weight="700" fill="#0F172A">図 4 : チャネル詳細設定画面（2行ヘッダ［プロトコル連動タブ制御］＆ 固定グリッド整列 : EmulatorChannelDialog）</text>
+  <rect x="0" y="0" width="900" height="726" fill="#F1F5F9" rx="10" />
+  <text x="20" y="24" class="ui" font-size="13.5" font-weight="700" fill="#0F172A">図 4 : チャネル詳細設定画面（かんたん設定バー［プリセット・c2c 自動検出］＋ 詳細設定折りたたみ : EmulatorChannelDialog）</text>
 
   <!-- ダイアログ外枠 -->
   <g filter="url(#dlgShadow)">
-    <rect x="20" y="36" width="860" height="605" rx="7" fill="#F0F0F0" stroke="#94A3B8" stroke-width="1.4" />
+    <rect x="20" y="36" width="860" height="672" rx="7" fill="#F0F0F0" stroke="#94A3B8" stroke-width="1.4" />
     <path d="M 20 43 Q 20 36 27 36 L 873 36 Q 880 36 880 43 L 880 68 L 20 68 Z" fill="#FFFFFF" />
     <line x1="20" y1="68" x2="880" y2="68" stroke="#E2E8F0" stroke-width="1" />
   </g>
@@ -64,160 +65,182 @@
   <path d="M 447 117 L 450 120 L 455 113" stroke="#FFFFFF" stroke-width="1.8" fill="none" />
   <text x="464" y="121" class="ui" font-size="11" fill="#0F172A">全チャネル共有メモリ</text>
 
-  <!-- タブストリップ (選択中プロトコルに応じて専用タブを動的表示) -->
+  <!-- タブストリップ -->
   <g transform="translate(0, 28)">
-  <path d="M 28 136 L 28 114 Q 28 111 31 111 L 138 111 Q 141 111 141 114 L 141 136 Z" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.2" />
-  <text x="84.5" y="128" class="ui" font-size="10.8" font-weight="700" fill="#0F172A" text-anchor="middle">接続・フレーミング</text>
+    <path d="M 28 136 L 28 114 Q 28 111 31 111 L 138 111 Q 141 111 141 114 L 141 136 Z" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.2" />
+    <text x="84.5" y="128" class="ui" font-size="10.8" font-weight="700" fill="#0F172A" text-anchor="middle">接続・フレーミング</text>
 
-  <path d="M 143 136 L 143 116 Q 143 113 146 113 L 236 113 Q 239 113 239 116 L 239 136 Z" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="1" />
-  <text x="191" y="128" class="ui" font-size="10.5" fill="#334155" text-anchor="middle">自動応答ルール</text>
+    <path d="M 143 136 L 143 116 Q 143 113 146 113 L 236 113 Q 239 113 239 116 L 239 136 Z" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="1" />
+    <text x="191" y="128" class="ui" font-size="10.5" fill="#334155" text-anchor="middle">自動応答ルール</text>
 
-  <!-- 基本タブ3: 異常注入 -->
-  <path d="M 241 136 L 241 116 Q 241 113 244 113 L 304 113 Q 307 113 307 116 L 307 136 Z" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="1" />
-  <text x="274" y="128" class="ui" font-size="10.2" fill="#334155" text-anchor="middle">異常注入</text>
+    <path d="M 241 136 L 241 116 Q 241 113 244 113 L 304 113 Q 307 113 307 116 L 307 136 Z" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="1" />
+    <text x="274" y="128" class="ui" font-size="10.2" fill="#334155" text-anchor="middle">異常注入</text>
 
-  <!-- 基本タブ4: 定周期 -->
-  <path d="M 309 136 L 309 116 Q 309 113 312 113 L 368 113 Q 371 113 371 116 L 371 136 Z" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="1" />
-  <text x="340" y="128" class="ui" font-size="10.2" fill="#334155" text-anchor="middle">定周期</text>
+    <path d="M 309 136 L 309 116 Q 309 113 312 113 L 368 113 Q 371 113 371 116 L 371 136 Z" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="1" />
+    <text x="340" y="128" class="ui" font-size="10.2" fill="#334155" text-anchor="middle">定周期</text>
 
-  <!-- 動的プロトコルタブ枠（プロトコル選択時のみ1タブ出現） -->
-  <rect x="378" y="114" width="290" height="20" rx="3" fill="#EFF6FF" stroke="#93C5FD" stroke-dasharray="3,2" stroke-width="1" />
-  <text x="523" y="128" class="ui" font-size="9.8" fill="#1D4ED8" text-anchor="middle">※ 上部「プロトコル」選択時に対象専用タブが1つ追加表示</text>
+    <rect x="378" y="114" width="310" height="20" rx="3" fill="#EFF6FF" stroke="#93C5FD" stroke-dasharray="3,2" stroke-width="1" />
+    <text x="533" y="128" class="ui" font-size="9.6" fill="#1D4ED8" text-anchor="middle">※ 上部「プロトコル」選択時に対象専用タブ（全12種）が1つ追加表示</text>
 
-  <!-- タブページコンテナ -->
-  <rect x="26" y="135" width="848" height="424" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.2" />
-  <line x1="29" y1="135" x2="140" y2="135" stroke="#FFFFFF" stroke-width="2" />
+    <!-- タブページコンテナ -->
+    <rect x="26" y="135" width="848" height="492" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.2" />
+    <line x1="29" y1="135" x2="140" y2="135" stroke="#FFFFFF" stroke-width="2" />
 
-  <!-- Group 1: エンドポイント A (4行×3ペア TableLayoutPanel 整列) -->
-  <rect x="40" y="150" width="820" height="156" class="grp" />
-  <rect x="52" y="142" width="276" height="15" fill="#FFFFFF" />
-  <text x="56" y="154" class="grp-hdr">エンドポイント A（仮想機器待受側 / プロキシ待受側）</text>
+    <!-- 第1段階：かんたん設定バー (_pnlQuickSetupBar: プリセット + c2c 仮想COM自動検出) -->
+    <rect x="36" y="144" width="828" height="36" rx="4" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.2" />
+    <text x="46" y="166" class="ui" font-size="10.5" font-weight="700" fill="#166534">かんたん設定:</text>
+    <text x="128" y="166" class="ui" font-size="10" fill="#1E293B">プリセット</text>
+    <rect x="180" y="151" width="166" height="22" class="inp" />
+    <text x="188" y="166" class="ui" font-size="10" fill="#0F172A">SCPI 計測器 (DMM) ▼</text>
+    <rect x="352" y="151" width="52" height="22" fill="#16A34A" rx="3" />
+    <text x="378" y="166" class="ui" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">適用</text>
 
-  <!-- Row 0 -->
-  <text x="122" y="182" class="lbl">COM:</text>
-  <rect x="130" y="166" width="120" height="23" class="inp-dis" />
-  <text x="138" y="182" class="mono" font-size="11" fill="#94A3B8">COM10</text>
-  <text x="236" y="182" class="ui" font-size="9" fill="#94A3B8">▼</text>
+    <line x1="416" y1="150" x2="416" y2="174" stroke="#BBF7D0" stroke-width="1.4" />
 
-  <text x="336" y="182" class="lbl">速度:</text>
-  <rect x="344" y="166" width="120" height="23" class="inp-dis" />
-  <text x="352" y="182" class="mono" font-size="11" fill="#94A3B8">9600</text>
-  <text x="450" y="182" class="ui" font-size="9" fill="#94A3B8">▼</text>
+    <text x="426" y="166" class="ui" font-size="10" font-weight="700" fill="#0F766E">c2c 仮想COM:</text>
+    <rect x="504" y="151" width="278" height="22" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.2" rx="2" />
+    <text x="512" y="166" class="mono" font-size="10" font-weight="600" fill="#0F766E">COM10 &lt;=&gt; COM11 (稼働中 c2c ペア) ▼</text>
+    <rect x="788" y="151" width="66" height="22" class="btn-sm" />
+    <text x="821" y="166" class="ui" font-size="10" fill="#1E293B" text-anchor="middle">再検出</text>
 
-  <text x="556" y="182" class="lbl">ビット:</text>
-  <rect x="564" y="166" width="120" height="23" class="inp-dis" />
-  <text x="572" y="182" class="mono" font-size="11" fill="#94A3B8">8</text>
-  <text x="670" y="182" class="ui" font-size="9" fill="#94A3B8">▼</text>
+    <!-- Group 1: エンドポイント A (常時表示) -->
+    <rect x="40" y="192" width="820" height="150" class="grp" />
+    <rect x="52" y="184" width="276" height="15" fill="#FFFFFF" />
+    <text x="56" y="196" class="grp-hdr">エンドポイント A（仮想機器待受側 / プロキシ待受側）</text>
 
-  <!-- Row 1 -->
-  <text x="122" y="216" class="lbl">パリティ:</text>
-  <rect x="130" y="200" width="120" height="23" class="inp-dis" />
-  <text x="138" y="216" class="mono" font-size="11" fill="#94A3B8">None</text>
-  <text x="236" y="216" class="ui" font-size="9" fill="#94A3B8">▼</text>
+    <!-- Row 0 -->
+    <text x="122" y="222" class="lbl">COM:</text>
+    <rect x="130" y="206" width="120" height="22" class="inp-dis" />
+    <text x="138" y="221" class="mono" font-size="11" fill="#94A3B8">COM10</text>
+    <text x="236" y="221" class="ui" font-size="9" fill="#94A3B8">▼</text>
 
-  <text x="336" y="216" class="lbl">ストップ:</text>
-  <rect x="344" y="200" width="120" height="23" class="inp-dis" />
-  <text x="352" y="216" class="mono" font-size="11" fill="#94A3B8">One</text>
-  <text x="450" y="216" class="ui" font-size="9" fill="#94A3B8">▼</text>
+    <text x="336" y="222" class="lbl">速度:</text>
+    <rect x="344" y="206" width="120" height="22" class="inp-dis" />
+    <text x="352" y="221" class="mono" font-size="11" fill="#94A3B8">9600</text>
+    <text x="450" y="221" class="ui" font-size="9" fill="#94A3B8">▼</text>
 
-  <text x="556" y="216" class="lbl">制御:</text>
-  <rect x="564" y="200" width="120" height="23" class="inp-dis" />
-  <text x="572" y="216" class="mono" font-size="11" fill="#94A3B8">None</text>
-  <text x="670" y="216" class="ui" font-size="9" fill="#94A3B8">▼</text>
+    <text x="556" y="222" class="lbl">ビット:</text>
+    <rect x="564" y="206" width="120" height="22" class="inp-dis" />
+    <text x="572" y="221" class="mono" font-size="11" fill="#94A3B8">8</text>
+    <text x="670" y="221" class="ui" font-size="9" fill="#94A3B8">▼</text>
 
-  <!-- Row 2 -->
-  <text x="122" y="250" class="lbl">待受IP:</text>
-  <rect x="130" y="234" width="120" height="23" class="inp" />
-  <text x="138" y="250" class="mono" font-size="11" fill="#0F172A">127.0.0.1</text>
+    <!-- Row 1 -->
+    <text x="122" y="254" class="lbl">パリティ:</text>
+    <rect x="130" y="238" width="120" height="22" class="inp-dis" />
+    <text x="138" y="253" class="mono" font-size="11" fill="#94A3B8">None</text>
+    <text x="236" y="253" class="ui" font-size="9" fill="#94A3B8">▼</text>
 
-  <text x="336" y="250" class="lbl">ポート:</text>
-  <rect x="344" y="234" width="120" height="23" class="inp" />
-  <text x="352" y="250" class="mono" font-size="11" fill="#0F172A">5025</text>
-  <text x="448" y="249" class="ui" font-size="8.5" fill="#475569">▲▼</text>
+    <text x="336" y="254" class="lbl">ストップ:</text>
+    <rect x="344" y="238" width="120" height="22" class="inp-dis" />
+    <text x="352" y="253" class="mono" font-size="11" fill="#94A3B8">One</text>
+    <text x="450" y="253" class="ui" font-size="9" fill="#94A3B8">▼</text>
 
-  <text x="556" y="250" class="lbl">パイプ名:</text>
-  <rect x="564" y="234" width="180" height="23" class="inp-dis" />
-  <text x="572" y="250" class="mono" font-size="11" fill="#94A3B8">TermEmulatorPipe0</text>
+    <text x="556" y="254" class="lbl">制御:</text>
+    <rect x="564" y="238" width="120" height="22" class="inp-dis" />
+    <text x="572" y="253" class="mono" font-size="11" fill="#94A3B8">None</text>
+    <text x="670" y="253" class="ui" font-size="9" fill="#94A3B8">▼</text>
 
-  <!-- Row 3: 通信条件再現（Monaca 仮想COMホスト選択時のみ有効・TCPサーバー時は無効） -->
-  <text x="122" y="284" class="lbl-dis">通信条件再現:</text>
-  <rect x="130" y="268" width="210" height="23" class="inp-dis" />
-  <text x="138" y="284" class="ui" font-size="10.8" fill="#94A3B8">透過</text>
-  <text x="326" y="284" class="ui" font-size="9" fill="#94A3B8">▼</text>
+    <!-- Row 2 -->
+    <text x="122" y="286" class="lbl">待受IP:</text>
+    <rect x="130" y="270" width="120" height="22" class="inp" />
+    <text x="138" y="285" class="mono" font-size="11" fill="#0F172A">127.0.0.1</text>
 
-  <!-- Group 2: エンドポイント B (2行×2ペア TableLayoutPanel 整列) -->
-  <rect x="40" y="320" width="820" height="88" class="grp" />
-  <rect x="52" y="312" width="366" height="15" fill="#FFFFFF" />
-  <text x="56" y="324" class="grp-hdr-dis">エンドポイント B（TCPクライアント接続先 / 透過プロキシ実機転送先）</text>
+    <text x="336" y="286" class="lbl">ポート:</text>
+    <rect x="344" y="270" width="120" height="22" class="inp" />
+    <text x="352" y="285" class="mono" font-size="11" fill="#0F172A">5025</text>
+    <text x="448" y="284" class="ui" font-size="8.5" fill="#475569">▲▼</text>
 
-  <text x="122" y="352" class="lbl-dis">転送先ホスト:</text>
-  <rect x="130" y="336" width="160" height="23" class="inp-dis" />
-  <text x="138" y="352" class="mono" font-size="11" fill="#94A3B8">127.0.0.1</text>
+    <text x="556" y="286" class="lbl">パイプ名:</text>
+    <rect x="564" y="270" width="180" height="22" class="inp-dis" />
+    <text x="572" y="285" class="mono" font-size="11" fill="#94A3B8">TermEmulatorPipe0</text>
 
-  <text x="378" y="352" class="lbl-dis">転送先ポート:</text>
-  <rect x="386" y="336" width="120" height="23" class="inp-dis" />
-  <text x="394" y="352" class="mono" font-size="11" fill="#94A3B8">5021</text>
+    <!-- Row 3 -->
+    <text x="122" y="318" class="lbl-dis">通信条件再現:</text>
+    <rect x="130" y="302" width="210" height="22" class="inp-dis" />
+    <text x="138" y="317" class="ui" font-size="10.8" fill="#94A3B8">透過</text>
+    <text x="326" y="317" class="ui" font-size="9" fill="#94A3B8">▼</text>
 
-  <text x="122" y="386" class="lbl-dis">対向COM:</text>
-  <rect x="130" y="370" width="160" height="23" class="inp-dis" />
-  <text x="138" y="386" class="mono" font-size="11" fill="#94A3B8">COM11</text>
-  <text x="276" y="386" class="ui" font-size="9" fill="#94A3B8">▼</text>
+    <!-- 第2段階：詳細設定トグルバー (_pnlAdvancedToggleBar) -->
+    <rect x="36" y="352" width="828" height="28" rx="4" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1" />
+    <rect x="44" y="355" width="236" height="22" fill="#FFFFFF" stroke="#60A5FA" stroke-width="1" rx="3" />
+    <text x="54" y="370" class="ui" font-size="10.2" font-weight="700" fill="#1D4ED8">▼ 詳細設定（既定折りたたみ）</text>
+    <rect x="290" y="355" width="142" height="22" class="btn-sm" />
+    <text x="361" y="370" class="ui" font-size="10" fill="#334155" text-anchor="middle">標準デフォルトへ戻す</text>
+    <text x="446" y="370" class="ui" font-size="9.5" fill="#475569">※エンドポイント B（透過プロキシ転送先）・フレーミング詳細を開閉表示</text>
 
-  <text x="378" y="386" class="lbl-dis">対向速度:</text>
-  <rect x="386" y="370" width="120" height="23" class="inp-dis" />
-  <text x="394" y="386" class="mono" font-size="11" fill="#94A3B8">9600</text>
-  <text x="492" y="386" class="ui" font-size="9" fill="#94A3B8">▼</text>
+    <!-- Group 2: エンドポイント B (詳細設定内) -->
+    <rect x="40" y="392" width="820" height="84" class="grp" />
+    <rect x="52" y="384" width="366" height="15" fill="#FFFFFF" />
+    <text x="56" y="396" class="grp-hdr-dis">エンドポイント B（TCPクライアント接続先 / 透過プロキシ実機転送先）</text>
 
-  <!-- Group 3: フレーム区切り・文字コード・既定チェックサム (3行×3ペア TableLayoutPanel 整列) -->
-  <rect x="40" y="422" width="820" height="122" class="grp" />
-  <rect x="52" y="414" width="246" height="15" fill="#FFFFFF" />
-  <text x="56" y="426" class="grp-hdr">フレーム区切り・文字コード・既定チェックサム</text>
+    <text x="122" y="422" class="lbl-dis">転送先ホスト:</text>
+    <rect x="130" y="406" width="160" height="22" class="inp-dis" />
+    <text x="138" y="421" class="mono" font-size="11" fill="#94A3B8">127.0.0.1</text>
 
-  <!-- Row 0 -->
-  <text x="122" y="454" class="lbl">区切り:</text>
-  <rect x="130" y="438" width="130" height="23" class="inp" />
-  <text x="138" y="454" class="mono" font-size="11" fill="#0F172A">CrLf</text>
-  <text x="246" y="454" class="ui" font-size="9" fill="#475569">▼</text>
+    <text x="378" y="422" class="lbl-dis">転送先ポート:</text>
+    <rect x="386" y="406" width="120" height="22" class="inp-dis" />
+    <text x="394" y="421" class="mono" font-size="11" fill="#94A3B8">5002</text>
 
-  <text x="348" y="454" class="lbl">無通信(ms):</text>
-  <rect x="356" y="438" width="110" height="23" class="inp" />
-  <text x="364" y="454" class="mono" font-size="11" fill="#0F172A">20</text>
-  <text x="450" y="453" class="ui" font-size="8.5" fill="#475569">▲▼</text>
+    <text x="122" y="454" class="lbl-dis">対向COM:</text>
+    <rect x="130" y="438" width="160" height="22" class="inp-dis" />
+    <text x="138" y="453" class="mono" font-size="11" fill="#94A3B8">COM11</text>
+    <text x="276" y="453" class="ui" font-size="9" fill="#94A3B8">▼</text>
 
-  <text x="556" y="454" class="lbl">固定長(B):</text>
-  <rect x="564" y="438" width="110" height="23" class="inp" />
-  <text x="572" y="454" class="mono" font-size="11" fill="#0F172A">8</text>
-  <text x="658" y="453" class="ui" font-size="8.5" fill="#475569">▲▼</text>
+    <text x="378" y="454" class="lbl-dis">対向速度:</text>
+    <rect x="386" y="438" width="120" height="22" class="inp-dis" />
+    <text x="394" y="453" class="mono" font-size="11" fill="#94A3B8">9600</text>
+    <text x="492" y="453" class="ui" font-size="9" fill="#94A3B8">▼</text>
 
-  <!-- Row 1 -->
-  <text x="122" y="488" class="lbl">区切りHEX:</text>
-  <rect x="130" y="472" width="130" height="23" class="inp" />
-  <text x="138" y="488" class="mono" font-size="11" fill="#0F172A">0D 0A</text>
+    <!-- Group 3: フレーム区切り・文字コード・既定チェックサム (詳細設定内) -->
+    <rect x="40" y="490" width="820" height="122" class="grp" />
+    <rect x="52" y="482" width="246" height="15" fill="#FFFFFF" />
+    <text x="56" y="494" class="grp-hdr">フレーム区切り・文字コード・既定チェックサム</text>
 
-  <text x="348" y="488" class="lbl">文字コード:</text>
-  <rect x="356" y="472" width="110" height="23" class="inp" />
-  <text x="364" y="488" class="mono" font-size="11" fill="#0F172A">UTF-8</text>
-  <text x="452" y="488" class="ui" font-size="9" fill="#475569">▼</text>
+    <!-- Row 0 -->
+    <text x="122" y="522" class="lbl">区切り:</text>
+    <rect x="130" y="506" width="130" height="22" class="inp" />
+    <text x="138" y="521" class="mono" font-size="11" fill="#0F172A">CrLf</text>
+    <text x="246" y="521" class="ui" font-size="9" fill="#475569">▼</text>
 
-  <text x="556" y="488" class="lbl">終端記号:</text>
-  <rect x="564" y="472" width="110" height="23" class="inp" />
-  <text x="572" y="488" class="mono" font-size="11" fill="#0F172A">\r\n</text>
+    <text x="348" y="522" class="lbl">無通信(ms):</text>
+    <rect x="356" y="506" width="110" height="22" class="inp" />
+    <text x="364" y="521" class="mono" font-size="11" fill="#0F172A">20</text>
+    <text x="450" y="520" class="ui" font-size="8.5" fill="#475569">▲▼</text>
 
-  <!-- Row 2 -->
-  <text x="122" y="522" class="lbl">チェックサム:</text>
-  <rect x="130" y="506" width="160" height="23" class="inp" />
-  <text x="138" y="522" class="mono" font-size="11" fill="#0F172A">None</text>
-  <text x="276" y="522" class="ui" font-size="9" fill="#475569">▼</text>
+    <text x="556" y="522" class="lbl">固定長(B):</text>
+    <rect x="564" y="506" width="110" height="22" class="inp" />
+    <text x="572" y="521" class="mono" font-size="11" fill="#0F172A">8</text>
+    <text x="658" y="520" class="ui" font-size="8.5" fill="#475569">▲▼</text>
 
-  <text x="348" y="522" class="lbl">エコーバック:</text>
-  <rect x="356" y="506" width="140" height="23" class="inp" />
-  <text x="364" y="522" class="ui" font-size="11" fill="#0F172A">なし</text>
-  <text x="482" y="522" class="ui" font-size="9" fill="#475569">▼</text>
+    <!-- Row 1 -->
+    <text x="122" y="556" class="lbl">区切りHEX:</text>
+    <rect x="130" y="540" width="130" height="22" class="inp" />
+    <text x="138" y="555" class="mono" font-size="11" fill="#0F172A">0D 0A</text>
 
-  <!-- 下部ボタンバー -->
-  <rect x="676" y="570" width="92" height="28" rx="4" fill="#FFFFFF" stroke="#0078D7" stroke-width="1.5" />
-  <text x="722" y="588" class="ui" font-size="11.5" font-weight="700" fill="#0F172A" text-anchor="middle">OK</text>
-  <rect x="776" y="570" width="92" height="28" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.1" />
-  <text x="822" y="588" class="ui" font-size="11.5" fill="#1E293B" text-anchor="middle">キャンセル</text>
+    <text x="348" y="556" class="lbl">文字コード:</text>
+    <rect x="356" y="540" width="110" height="22" class="inp" />
+    <text x="364" y="555" class="mono" font-size="11" fill="#0F172A">UTF-8</text>
+    <text x="452" y="555" class="ui" font-size="9" fill="#475569">▼</text>
+
+    <text x="556" y="556" class="lbl">終端記号:</text>
+    <rect x="564" y="540" width="110" height="22" class="inp" />
+    <text x="572" y="555" class="mono" font-size="11" fill="#0F172A">\r\n</text>
+
+    <!-- Row 2 -->
+    <text x="122" y="590" class="lbl">チェックサム:</text>
+    <rect x="130" y="574" width="160" height="22" class="inp" />
+    <text x="138" y="589" class="mono" font-size="11" fill="#0F172A">None</text>
+    <text x="276" y="589" class="ui" font-size="9" fill="#475569">▼</text>
+
+    <text x="348" y="590" class="lbl">エコーバック:</text>
+    <rect x="356" y="574" width="140" height="22" class="inp" />
+    <text x="364" y="589" class="ui" font-size="11" fill="#0F172A">なし</text>
+    <text x="482" y="589" class="ui" font-size="9" fill="#475569">▼</text>
+
+    <!-- 下部ボタンバー -->
+    <rect x="676" y="638" width="92" height="28" rx="4" fill="#FFFFFF" stroke="#0078D7" stroke-width="1.5" />
+    <text x="722" y="656" class="ui" font-size="11.5" font-weight="700" fill="#0F172A" text-anchor="middle">OK</text>
+    <rect x="776" y="638" width="92" height="28" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.1" />
+    <text x="822" y="656" class="ui" font-size="11.5" fill="#1E293B" text-anchor="middle">キャンセル</text>
   </g>
 </svg>

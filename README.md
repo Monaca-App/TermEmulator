@@ -284,12 +284,12 @@ TermEmulator.exe run --duration-ms 60000
 | **[Telnet 仮想サーバー](https://github.com/Monaca-App/TermAddIn_Telnet)** | `TermAddIn_Telnet.License` | **¥32,000** / ¥3,000 / ¥1,000 | [👉 購入手続きへ](https://stripe-license-generator.y-nakai-5a3.workers.dev/?target=telnet) |
 | **[OMRON FINS / HostLink](https://github.com/Monaca-App/TermAddIn_Omron)** | `TermAddIn_Omron.License` | **¥49,000** / ¥4,400 / ¥1,500 | [👉 購入手続きへ](https://stripe-license-generator.y-nakai-5a3.workers.dev/?target=omron) |
 | **[KEYENCE KV 上位リンク](https://github.com/Monaca-App/TermAddIn_Keyence)** | `TermAddIn_Keyence.License` | **¥49,000** / ¥4,400 / ¥1,500 | [👉 購入手続きへ](https://stripe-license-generator.y-nakai-5a3.workers.dev/?target=keyence) |
-| **[LXI Raw Socket](https://github.com/Monaca-App/TermAddIn_LxiRaw)** | `TermAddIn_LxiRaw.License` | **¥32,000** / ¥3,000 / ¥1,000 | [👉 製品ページへ](https://github.com/Monaca-App/TermAddIn_LxiRaw) |
-| **[LXI VXI-11](https://github.com/Monaca-App/TermAddIn_LxiVxi11)** | `TermAddIn_LxiVxi11.License` | **¥49,000** / ¥4,400 / ¥1,500 | [👉 製品ページへ](https://github.com/Monaca-App/TermAddIn_LxiVxi11) |
-| **[LXI HiSLIP](https://github.com/Monaca-App/TermAddIn_LxiHiSlip)** | `TermAddIn_LxiHiSlip.License` | **¥49,000** / ¥4,400 / ¥1,500 | [👉 製品ページへ](https://github.com/Monaca-App/TermAddIn_LxiHiSlip) |
-| **[LXI Event](https://github.com/Monaca-App/TermAddIn_LxiEvent)** | `TermAddIn_LxiEvent.License` | **¥32,000** / ¥3,000 / ¥1,000 | [👉 製品ページへ](https://github.com/Monaca-App/TermAddIn_LxiEvent) |
-| **[LXI Sync](https://github.com/Monaca-App/TermAddIn_LxiSync)** | `TermAddIn_LxiSync.License` | **¥49,000** / ¥4,400 / ¥1,500 | [👉 製品ページへ](https://github.com/Monaca-App/TermAddIn_LxiSync) |
-| **[LXI Multi](https://github.com/Monaca-App/TermAddIn_LxiMulti)** | `TermAddIn_LxiMulti.License` | **¥32,000** / ¥3,000 / ¥1,000 | [👉 製品ページへ](https://github.com/Monaca-App/TermAddIn_LxiMulti) |
+| **[LXI Raw Socket](https://github.com/Monaca-App/TermAddIn_LxiRaw)** | `TermAddIn_LxiRaw.License` | **¥32,000** / ¥3,000 / ¥1,000 | [👉 購入手続きへ](https://stripe-license-generator.y-nakai-5a3.workers.dev/?target=lxiraw) |
+| **[LXI VXI-11](https://github.com/Monaca-App/TermAddIn_LxiVxi11)** | `TermAddIn_LxiVxi11.License` | **¥49,000** / ¥4,400 / ¥1,500 | [👉 購入手続きへ](https://stripe-license-generator.y-nakai-5a3.workers.dev/?target=lxivxi11) |
+| **[LXI HiSLIP](https://github.com/Monaca-App/TermAddIn_LxiHiSlip)** | `TermAddIn_LxiHiSlip.License` | **¥49,000** / ¥4,400 / ¥1,500 | [👉 購入手続きへ](https://stripe-license-generator.y-nakai-5a3.workers.dev/?target=lxihislip) |
+| **[LXI Event](https://github.com/Monaca-App/TermAddIn_LxiEvent)** | `TermAddIn_LxiEvent.License` | **¥32,000** / ¥3,000 / ¥1,000 | [👉 購入手続きへ](https://stripe-license-generator.y-nakai-5a3.workers.dev/?target=lxievent) |
+| **[LXI Sync](https://github.com/Monaca-App/TermAddIn_LxiSync)** | `TermAddIn_LxiSync.License` | **¥49,000** / ¥4,400 / ¥1,500 | [👉 購入手続きへ](https://stripe-license-generator.y-nakai-5a3.workers.dev/?target=lxisync) |
+| **[LXI Multi](https://github.com/Monaca-App/TermAddIn_LxiMulti)** | `TermAddIn_LxiMulti.License` | **¥32,000** / ¥3,000 / ¥1,000 | [👉 購入手続きへ](https://stripe-license-generator.y-nakai-5a3.workers.dev/?target=lximulti) |
 
 ### 📋 ご購入・ライセンス発行の流れ
 1. **メールアドレス確認**: お申込みリンクから、ライセンスファイルを受信するメールアドレスを入力して送信します。
